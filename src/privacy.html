@@ -5,7 +5,7 @@
   <div class="hero-copy">
     <span class="eyebrow">Legal</span>
     <h1>Privacy policy</h1>
-    <p class="note">Last updated: 2 November 2026 · Applies to the OrdenZ app and website</p>
+    <p class="note">Last updated: 30 November 2026 · Applies to the OrdenZ app and website</p>
   </div>
 </div></section>
 <div class="wrap doc" style="padding-top:24px">
@@ -14,6 +14,16 @@
 
 <h2>Who is responsible</h2>
 <p>OrdenZ is operated by <b>{{legalName}}</b> (Registration No {{legalRegistration}}, incorporated {{legalIncorporated}}, {{city}}). For India, the approved company name is <b>{{legalNameIn}}</b> — {{legalNoteIn}} Each cafe that uses OrdenZ controls its own data on its OrdenZ account.{{#if email}} Contact: <a href="mailto:{{email}}">{{email}}</a>.{{/if}}</p>
+
+<h2>Our role and the cafe's role</h2>
+<ul>
+<li><b>The cafe is the data controller</b> for the personal data of its customers and staff that it keeps in OrdenZ (orders, loyalty numbers, bookings, catering and e-invoice details, staff records). OrdenZ processes that data <b>on the cafe's behalf</b>, only to run the service the cafe uses, and does not use it for its own marketing.</li>
+<li><b>OrdenZ is the data controller</b> for the data it collects for itself: cafe owner accounts, subscription billing, support, feedback, error reports and this website.</li>
+<li>Customers of a cafe should send privacy requests to that cafe first. We help the cafe answer them.</li>
+</ul>
+
+<h2>Data protection officer</h2>
+<p>Our data protection officer is <b>Joshua Selvam</b>, Founder and Director. Write to <a href="mailto:privacy@ordenz.com">privacy@ordenz.com</a> for any privacy question or request.</p>
 
 <h2>What the app handles</h2>
 <table>
@@ -41,11 +51,44 @@
 <tr><td>Error reports when the app or server runs into a fault: the error message, where in the code it happened, the screen, the app version and the kind of device. Recognised email addresses, phone numbers and sign-in tokens are masked. Avoid personal data, passwords and payment keys in error descriptions</td><td>To find and fix bugs before they affect more cafes</td><td>The OrdenZ server and, when set up, Sentry (our error-tracking service)</td></tr>
 <tr><td>Support chats on WhatsApp, if you message us there: your number and the messages, photos or voice notes you send. From the app, the first message also has your cafe name and code, your name and role, the screen and the kind of device (you can edit it before sending)</td><td>To help you</td><td>WhatsApp (Meta), read by the OrdenZ team</td></tr>
 <tr><td>Guided support and support tickets: your questions, replies and relevant cafe/account context</td><td>To provide setup guidance and help from the OrdenZ team</td><td>The OrdenZ server and support team. If enabled, a configured AI service may receive your question to classify it and select published guidance. Do not share passwords, payment keys or card details</td></tr>
+<tr><td>Delivery-app integrations, only after a cafe connects GrabFood, foodpanda, ShopeeFood or a delivery aggregator and that partner has approved OrdenZ: the partner's order number, items and status, and the guest's first name, delivery note, phone number or address only where the partner sends them for that order</td><td>To prepare the order, hand it to the rider and update its status with the partner</td><td>The cafe's OrdenZ server, kept with that order. OrdenZ does not use these details for marketing or share them with anyone except the partner the order came from</td></tr>
 <tr><td>Bluetooth and local network</td><td>To print receipts and kitchen tickets on the cafe's printer</td><td>Directly to the printer</td></tr>
 <tr><td>Offline bills</td><td>So the counter can keep billing without internet</td><td>Kept on the device until sent to the cafe's server, then removed</td></tr>
 </table>
 
 <p style="margin-top:16px">Customers ordering at a kiosk don't need an account. UPI payments in India are made in the customer's own UPI app through the cafe's Razorpay or PhonePe connection. Supported DuitNow QR payments in Malaysia use the cafe's approved Fiuu merchant connection. OrdenZ receives the order amount, payment confirmation and reference. OrdenZ never sees bank or card details.</p>
+
+<h2>Where data is stored, and who helps us</h2>
+<p>The OrdenZ app and its database run on <b>Google Cloud in Singapore</b> (region asia-southeast1). Personal data is therefore transferred outside Malaysia. We transfer it only to providers bound by contract to protect it at least as well as the Personal Data Protection Act 2010 requires. These service providers process data for us:</p>
+<table>
+<tr><th>Provider</th><th>What for</th></tr>
+<tr><td>Google Cloud (Singapore)</td><td>App hosting, database, backups and build logs</td></tr>
+<tr><td>Cloudflare</td><td>This website, DNS and email forwarding for ordenz.com addresses</td></tr>
+<tr><td>Sentry, if enabled</td><td>Error reports (see above)</td></tr>
+<tr><td>The AI provider the cafe or OrdenZ configures</td><td>Menu import, voice-order text and guided support, only for that request</td></tr>
+<tr><td>Meta (WhatsApp)</td><td>Support chats, and campaigns the cafe sends from its own WhatsApp Business account</td></tr>
+<tr><td>Payment providers (Fiuu, Razorpay, PhonePe)</td><td>Payments through the cafe's own merchant account, and OrdenZ subscription billing</td></tr>
+<tr><td>Delivery apps and aggregators the cafe connects</td><td>Orders from that partner (see above)</td></tr>
+<tr><td>The cafe's e-invoice provider</td><td>Submitting e-invoices when the owner taps Submit</td></tr>
+</table>
+<p>If we add or change a provider that handles cafe data, we update this list and tell cafe owners in the app or by email.</p>
+
+<h2>Your rights</h2>
+<ul>
+<li><b>Access and correction:</b> ask for a copy of your personal data, or ask us to correct it. We answer within 21 days.</li>
+<li><b>Withdraw consent or limit use:</b> for example, leave a cafe's loyalty programme or stop marketing messages. This doesn't affect bills already made.</li>
+<li><b>Data portability:</b> cafe owners can download their sales, menu and accounts from the app at any time. Ask us if you need your data sent to another provider.</li>
+<li><b>Complaints:</b> tell us first at <a href="mailto:privacy@ordenz.com">privacy@ordenz.com</a>. You can also complain to the Personal Data Protection Commissioner (Jabatan Perlindungan Data Peribadi) in Malaysia.</li>
+</ul>
+<p>We may need to check who you are before acting on a request.</p>
+
+<h2>If a data breach happens</h2>
+<p>If personal data is lost, stolen or seen by someone who shouldn't see it, we act at once to contain it.</p>
+<ul>
+<li>We tell the affected cafes without undue delay.</li>
+<li>Where the law requires it, we notify the Personal Data Protection Commissioner within 72 hours.</li>
+<li>We tell the affected people when the breach is likely to cause them significant harm.</li>
+</ul>
 
 <h2>What we don't do</h2>
 <ul><li>No advertising and no advertising IDs.</li><li>No analytics or tracking tools in the app. Error reports (above) are only about faults, not about how people use the app.</li><li>We don't sell or share data with data brokers.</li><li>No location tracking.</li></ul>
@@ -54,13 +97,29 @@
 <p>This website does not use analytics cookies. Theme and country preferences are saved in your browser’s local storage. Our host, Cloudflare, keeps technical logs such as IP addresses to run and protect the site. The browser preview keeps sample data on your device. A configured full live demo uses an isolated sample account on the OrdenZ server; do not enter real customer data. If you choose to play an embedded YouTube video, your browser connects to YouTube’s privacy-enhanced player, under its own privacy terms.</p>
 
 <h2>Security</h2>
-<p>Data is sent over HTTPS. Sign-in uses signed tokens, repeated sign-in attempts are slowed down, and devices such as kiosks can only do kiosk tasks. Each cafe can only see its own data.</p>
+<p>Data is sent over HTTPS and stored encrypted at rest by our hosting provider. Payment and partner connection keys are also encrypted by OrdenZ (AES-256-GCM). Sign-in uses signed tokens, repeated sign-in attempts are slowed down, and devices such as kiosks can only do kiosk tasks. Each cafe can only see its own data. Only the OrdenZ team members who need it can reach the production systems.</p>
 
 <h2>Keeping and deleting data</h2>
-<p>Sales records are kept for as long as the cafe needs them for its accounts and tax records. A cafe owner can delete the cafe account and all its data at any time. See <a href="/delete-account/">how to delete your account</a>. Customers can ask the cafe to remove their loyalty number.</p>
+<p>Sales records are kept for as long as the cafe needs them for its accounts and tax records. A cafe owner can delete the cafe account and all its data at any time. See <a href="/delete-account/">how to delete your account</a>. Deleted data can stay in encrypted backups until those backups expire on their normal rolling schedule. We keep only what the law requires after that, such as our own subscription invoices. Customers can ask the cafe to remove their loyalty number.</p>
 
 <h2>Children</h2>
 <p>OrdenZ is a business app for cafe staff and customers placing food orders. It is not directed at children and does not knowingly collect personal information from them.</p>
+
+<h2 id="ringkasan-bm" lang="ms">Ringkasan notis privasi (Bahasa Melayu)</h2>
+<div lang="ms">
+<p>OrdenZ dikendalikan oleh <b>{{legalName}}</b> (No. Pendaftaran {{legalRegistration}}).</p>
+<ul>
+<li><b>Peranan:</b> Kafe ialah pengawal data bagi data pelanggan dan pekerjanya dalam OrdenZ. Kami memproses data itu bagi pihak kafe, hanya untuk menjalankan perkhidmatan, dan tidak menggunakannya untuk pemasaran kami.</li>
+<li><b>Data yang dikendalikan:</b> pesanan dan bil, akaun pemilik dan pekerja, nombor telefon ahli kesetiaan (jika pelanggan menyertai), tempahan, butiran e-Invois yang diminta pelanggan, pesanan aplikasi penghantaran, maklum balas dan laporan ralat.</li>
+<li><b>Tujuan:</b> mengambil dan menyediakan pesanan, mencetak resit, laporan jualan, kesetiaan, e-Invois, sokongan dan membaiki ralat.</li>
+<li><b>Lokasi:</b> Data aplikasi disimpan di Google Cloud, Singapura, iaitu di luar Malaysia. Pembekal perkhidmatan kami terikat dengan kontrak untuk melindunginya.</li>
+<li><b>Pihak lain:</b> Data dikongsi hanya dengan pembekal yang disenaraikan dalam polisi ini, seperti hosting, pembayaran, WhatsApp, AI dan aplikasi penghantaran yang disambungkan oleh kafe. Kami tidak menjual data.</li>
+<li><b>Hak anda:</b> Anda boleh meminta akses dan pembetulan data (dijawab dalam 21 hari), menarik balik persetujuan, meminta pemindahan data, dan membuat aduan kepada Pesuruhjaya Perlindungan Data Peribadi.</li>
+<li><b>Pelanggaran data:</b> Kami memaklumkan kafe yang terjejas tanpa berlengah. Jika dikehendaki undang-undang, kami memaklumkan Pesuruhjaya dalam masa 72 jam.</li>
+<li><b>Pegawai Perlindungan Data:</b> Joshua Selvam, <a href="mailto:privacy@ordenz.com">privacy@ordenz.com</a>.</li>
+</ul>
+<p>Jika terdapat percanggahan, versi Bahasa Inggeris di atas terpakai. Versi penuh dalam Bahasa Melayu boleh diminta melalui e-mel.</p>
+</div>
 
 <h2>Changes</h2>
 <p>If this policy changes, the new version will be posted on this page with a new date.</p>
