@@ -1,0 +1,44 @@
+{{> head}}
+{{> header}}
+<main id="main">
+<section class="hero hero--solo book-hero"><div class="wrap">
+  <div class="hero-copy">
+    <span class="eyebrow">Book a demo</span>
+    <h1>See OrdenZ with your own menu</h1>
+    <p class="lead">Free, no obligation. Pick a quick online call, or ask us to visit your cafe.</p>
+  </div>
+</div></section>
+<div class="wrap doc" style="max-width:960px;padding-top:28px">
+<div class="ways book-ways">
+  <div class="way" id="book-online"><span class="eyebrow">Online · 20 minutes</span><h3>Online demo</h3>
+    <p>A video call on your phone or laptop. We show the counter, kitchen screen and owner reports with a sample cafe, then answer your questions.</p>
+    <p>Pick a free slot and it is booked straight away.</p>
+    {{#if bookOnlineUrl}}<a class="btn btn-cta" href="{{bookOnlineUrl}}" target="_blank" rel="noopener">Pick a time</a>{{/if}}
+    {{#unless bookOnlineUrl}}<a class="btn btn-cta" href="mailto:{{email}}?subject=Online%20demo&amp;body=Cafe%20name%3A%0AArea%3A%0ATwo%20times%20that%20suit%20you%3A%0AWhatsApp%20number%20(optional)%3A">Pick a time</a>{{/unless}}
+  </div>
+  <div class="way" id="book-visit" data-for-country="MY"><span class="eyebrow">At your cafe · about 45 minutes</span><h3>Visit at your cafe</h3>
+    <p>We bring a tablet and set up part of your real menu with you. Klang Valley for now.</p>
+    <p>Tell us two or three times that suit you. We confirm within one working day, and we never come during your rush hours.</p>
+    {{#if bookVisitUrl}}<a class="btn btn-soft" href="{{bookVisitUrl}}" target="_blank" rel="noopener">Request a visit</a>{{/if}}
+    {{#unless bookVisitUrl}}<a class="btn btn-soft" href="mailto:{{email}}?subject=Cafe%20visit%20demo&amp;body=Cafe%20name%20and%20address%3A%0ATwo%20or%20three%20times%20that%20suit%20you%3A%0AWhatsApp%20number%20(optional)%3A">Request a visit</a>{{/unless}}
+  </div>
+</div>
+<p class="book-tip">Most owners pick <b>3 to 5 pm on a weekday</b>, after lunch and before dinner.</p>
+
+<h2>While you wait</h2>
+{{#if demoVideoId}}<figure class="book-video"><iframe src="https://www.youtube-nocookie.com/embed/{{demoVideoId}}?rel=0&amp;modestbranding=1" title="OrdenZ in a cafe, 90 seconds" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>One lunch rush on OrdenZ, 90 seconds, with Bahasa Melayu subtitles.</figcaption></figure>{{/if}}
+<ul class="steps-list">
+  <li><a href="/demo/">Try the live demo</a>: the kiosk, counter, kitchen and token screens with a sample cafe.</li>
+  <li><a href="/cafe-in-motion/">See a cafe day in motion</a>: how an order moves from the counter to the kitchen to the guest.</li>
+</ul>
+
+<h2>Bring these to the demo</h2>
+<ul class="steps-list">
+  <li>Your menu: a photo or PDF is enough. We import it for you.</li>
+  <li>How many counters and kitchen stations you run, such as kitchen, drinks and bakery.</li>
+  <li>How guests pay today: cash, card, DuitNow QR or delivery apps.</li>
+</ul>
+<p>When you book, the booking service keeps your name, email and the time you chose so we can send the invite. See our <a href="/privacy/">privacy policy</a>.</p>
+</div>
+</main>
+{{> footer}}
