@@ -29,7 +29,7 @@ test('the page offers an online demo and a cafe visit, with the steps, facts and
 
 test('booking: inline calendar plus a new-tab link when set, otherwise a prefilled email', () => {
   const p = read('src/book-demo.html');
-  assert.match(p, /\{\{#if bookOnlineUrl\}\}<div class="book-cal-wrap"><p class="book-cal-loading" aria-hidden="true">Loading calendar…<\/p><iframe class="book-cal" src="\{\{bookOnlineUrl\}\}\?theme=light&amp;layout=month_view" title="Book an online demo" loading="lazy"><\/iframe><\/div>/);
+  assert.match(p, /\{\{#if bookOnlineUrl\}\}<div class="book-cal-wrap"><p class="book-cal-loading" aria-hidden="true">Loading calendar…<\/p><iframe class="book-cal" src="\{\{bookOnlineUrl\}\}\?theme=light&amp;layout=month_view&amp;utm_source=direct&amp;utm_medium=none&amp;utm_campaign=website" title="Book an online demo" loading="lazy"><\/iframe><\/div>/);
   // Cal.com's /embed page starts hidden and only shows itself after Cal's embed.js on the parent page
   // sends a ready message. A plain iframe never sends it, so /embed left a blank white box (1 Dec 2026).
   assert.ok(!/book(Online|Visit)Url\}\}\/embed/.test(p), 'no /embed calendar links: they stay blank without embed.js');
@@ -62,7 +62,7 @@ test('the built page links to the configured booking pages (or the email fallbac
   execFileSync(process.execPath, ['build.mjs'], { cwd: root, stdio: 'ignore' });
   const html = read('dist/book-demo/index.html');
   const cfg = JSON.parse(read('site.config.json'));
-  if (cfg.bookOnlineUrl) { assert.ok(html.includes(`href="${cfg.bookOnlineUrl}" target="_blank" rel="noopener">Open it in a new tab`)); assert.ok(html.includes(`src="${cfg.bookOnlineUrl}?theme=light&amp;layout=month_view"`)); assert.ok(!html.includes(`${cfg.bookOnlineUrl}/embed`)); }
+  if (cfg.bookOnlineUrl) { assert.ok(html.includes(`href="${cfg.bookOnlineUrl}" target="_blank" rel="noopener">Open it in a new tab`)); assert.ok(html.includes(`src="${cfg.bookOnlineUrl}?theme=light&amp;layout=month_view&amp;utm_source=direct&amp;utm_medium=none&amp;utm_campaign=website"`)); assert.ok(!html.includes(`${cfg.bookOnlineUrl}/embed`)); }
   else assert.match(html, /href="mailto:[^"]+\?subject=Online%20demo/);
   if (cfg.bookVisitUrl) assert.ok(html.includes(`href="${cfg.bookVisitUrl}" target="_blank" rel="noopener">Open it in a new tab`));
   if (cfg.demoVideoId) assert.ok(html.includes(`youtube-nocookie.com/embed/${cfg.demoVideoId}`));
