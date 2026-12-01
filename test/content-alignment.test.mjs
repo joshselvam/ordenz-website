@@ -12,7 +12,7 @@ test('a preview-only deployment does not promise role-specific live screens',()=
   assert.match(demo,/Cafe POS demo \(browser preview\)/);
   assert.match(demo,/limited preview uses simulated payments/);
   assert.doesNotMatch(demo,/id="roles"|id="tour"|A real cafe, open right now/);
-  assert.match(demo,/Book a full walkthrough/);
+  assert.match(demo,/Book a free demo/);
   assert.match(demo,/>Try demo</);
   assert.match(home,/>Try the demo</);
   assert.doesNotMatch(home,/>Try the live demo</);

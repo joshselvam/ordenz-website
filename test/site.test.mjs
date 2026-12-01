@@ -26,7 +26,7 @@ test('features and FAQs match current DuitNow, delivery and referral behaviour',
   assert.match(home,/records that app commission/);
   assert.doesNotMatch(home,/keeps the commission/);
   assert.match(home,/signed webhook/);
-  assert.match(home,/Book a full walkthrough/);
+  assert.match(home,/Book a free demo/);
   assert.doesNotMatch(home,/Open the browser preview/);
   assert.match(home,/ways to sign in/);
   assert.match(home,/All-rounder/);
@@ -129,7 +129,7 @@ test('the home hero slideshow has four scenes and the video tag does not autopla
   assert.match(h,/id="promoSound"/);
   assert.doesNotMatch(h,/id="promoSound" hidden/);
   assert.doesNotMatch(h,/Open the browser preview/);
-  assert.match(h,/Book a full walkthrough/);
+  assert.match(h,/Book a free demo/);
   const j=read('src/assets/motion.js');
   assert.match(j,/heroShow/);
   assert.match(j,/pointerenter/);

@@ -118,18 +118,18 @@
   <div class="hero-side">
     <div class="hero-copy">
       <div class="brand-row"><p class="brand-mark" aria-hidden="true">OrdenZ</p>{{#if playUrl}}<a class="play-badge" href="{{playUrl}}" rel="noopener" aria-label="Get OrdenZ on Google Play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.8v16.4L19.5 12z" fill="currentColor"/></svg><span><small>GET IT ON</small>Google Play</span></a>{{/if}}</div>
-      <div class="eyebrow">Cafe in motion · POS · kiosk · kitchen</div>
+      <div class="eyebrow">Cafe POS · kiosk · kitchen screen</div>
       <div class="hero-title">
         <h1>Good orders.<br>Great days.</h1>
         <img class="cafe-photo" src="/assets/img/cafe-storefront.webp" width="244" height="194" alt="Cafe storefront with plants and a latte">
       </div>
-      <p class="lead" style="margin-top:12px">OrdenZ runs the counter, guest tablet, kitchen and token screen. Cheap Android tablets.</p>
+      <p class="lead" style="margin-top:12px">OrdenZ runs your counter, kitchen screen, guest kiosk and token TV on budget Android tablets, and keeps billing when the internet drops.</p>
+      <p class="hero-price" data-for-country="MY">From <b>{{priceStarterMy}}</b> a month · 30 days of Pro free · no contract</p>
+      <p class="hero-price" data-for-country="IN">From <b>{{priceStarterIn}}</b> a month · 30 days of Pro free · no contract</p>
       <div class="actions">
-        <a class="btn btn-cta" href="/demo/">{{#if demoUrl}}Try the live demo{{/if}}{{#unless demoUrl}}Try the demo{{/unless}}</a>
+        <a class="btn btn-cta" href="/book-demo/">Book a free demo</a>
+        <a class="btn btn-ghost" href="/demo/">{{#if demoUrl}}Try the live demo{{/if}}{{#unless demoUrl}}Try the demo{{/unless}}</a>
         {{#if playUrl}}<a class="btn btn-ghost" href="{{playUrl}}" rel="noopener">Get it on Google Play</a>{{/if}}
-        {{#if appUrl}}<a class="btn btn-ghost" href="{{appUrl}}">Sign in</a>{{/if}}
-        <a class="btn btn-ghost" href="/book-demo/">Book a full walkthrough</a>
-        <a class="btn btn-ghost" href="/features/">See every feature</a>
       </div>
       <p class="hero-footnote">Set up free. 30 days of Pro from the first real bill, or from day 15. Then Free (1 paired device, 50 orders/day), unless you pick Starter or Pro.</p>
     </div>
@@ -278,6 +278,32 @@
   </div>
 </div></section>
 
+
+<section class="home-why" id="why"><div class="wrap">
+  <div class="center"><div class="eyebrow">Why cafes switch</div><h2>Fix the four things that break a rush</h2></div>
+  <div class="home-why-grid">
+    <article class="home-why-card">
+      <img data-for-country="MY" src="/assets/img/kiosk-malay.webp" width="1440" height="810" alt="Kiosk menu in Bahasa Melayu" loading="lazy">
+      <img data-for-country="IN" src="/assets/img/kiosk-india-tamil.webp" width="960" height="891" alt="Kiosk menu in Tamil" loading="lazy">
+      <h3>Queue at the counter?</h3><p>Guests order on the kiosk or table QR, in their own language. The cashier keeps billing.</p>
+    </article>
+    <article class="home-why-card">
+      <img src="/assets/img/kitchen.webp" width="1440" height="810" alt="Kitchen screen with new, preparing and ready orders" loading="lazy">
+      <h3>Shouting orders to the kitchen?</h3><p>Tickets land on the kitchen screen. Tap Ready and the token TV calls the number.</p>
+    </article>
+    <article class="home-why-card">
+      <img data-for-country="MY" src="/assets/img/cash-drawer-my.webp" width="2880" height="1620" alt="Cash drawer with the expected cash and the count" loading="lazy">
+      <img data-for-country="IN" src="/assets/img/cash-drawer.webp" width="1440" height="810" alt="Cash drawer with the expected cash and the count" loading="lazy">
+      <h3>Drawer never matches?</h3><p data-for-country="MY">Cash is rounded to 5 sen and every refund is recorded, so the closing count adds up.</p><p data-for-country="IN">Every cash, card and UPI payment and every refund is recorded, so the closing count adds up.</p>
+    </article>
+    <article class="home-why-card">
+      <img data-for-country="MY" src="/assets/img/offline-my.webp" width="2880" height="1620" alt="Counter showing Offline, keep billing" loading="lazy">
+      <img data-for-country="IN" src="/assets/img/offline.webp" width="1440" height="810" alt="Counter showing Offline, keep billing" loading="lazy">
+      <h3>Internet down at lunch?</h3><p>On Starter and Pro the counter keeps billing offline. Bills sync when you are back online.</p>
+    </article>
+  </div>
+</div></section>
+
 {{> spotlight}}
 
 <section id="day" class="cim-shift"><div class="wrap">
@@ -344,6 +370,29 @@
   </div>
 </div></section>
 
+
+<section class="home-price" id="plans"><div class="wrap">
+  <div class="center"><div class="eyebrow">Pricing</div><h2>Prices on the website. No contract.</h2><p class="lead">Set up free, then 30 days of Pro from your first real bill.</p></div>
+  <div class="home-price-grid">
+    <a class="home-plan" href="/pricing/"><h3>Free</h3><p class="home-plan-price"><b data-for-country="MY">RM0</b><b data-for-country="IN">₹0</b></p><p>One paired device, 50 orders a day.</p></a>
+    <a class="home-plan" href="/pricing/"><h3>Starter</h3><p class="home-plan-price"><b data-for-country="MY">{{priceStarterMy}}</b><b data-for-country="IN">{{priceStarterIn}}</b><span>/ month</span></p><p>Up to 5 devices, unlimited orders, offline billing.</p></a>
+    <a class="home-plan home-plan--best" href="/pricing/"><span class="plan-flag">Recommended</span><h3>Pro</h3><p class="home-plan-price"><b data-for-country="MY">{{priceProMy}}</b><b data-for-country="IN">{{priceProIn}}</b><span>/ month</span></p><p>Unlimited devices, tables, recipes, catering and pickup slots.</p></a>
+  </div>
+  <div class="actions" style="justify-content:center"><a class="btn btn-soft" href="/pricing/">Compare plans</a></div>
+</div></section>
+
+<section class="band home-steps" id="how"><div class="wrap">
+  <div class="center"><div class="eyebrow">How it works</div><h2>From demo to your first bill</h2></div>
+  <ol class="book-steps">
+    <li><b>Book</b><span>Pick a free 15-minute demo</span></li>
+    <li><b>Demo</b><span>See it with your own menu</span></li>
+    <li><b>Set up</b><span>We import your menu with you</span></li>
+    <li><b>Go live</b><span>30 days of Pro free from your first real bill</span></li>
+  </ol>
+  {{#if demoVideoId}}<figure class="book-video home-video" data-for-country="MY"><iframe src="https://www.youtube-nocookie.com/embed/{{demoVideoId}}?rel=0&amp;modestbranding=1" title="OrdenZ in a cafe, 90 seconds" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>One lunch rush on OrdenZ, 90 seconds, with Bahasa Melayu subtitles.</figcaption></figure>{{/if}}
+  <div class="actions" style="justify-content:center"><a class="btn btn-cta" href="/book-demo/">Book a free demo</a></div>
+</div></section>
+
 <section id="new-cafe"><div class="wrap">
   <div class="cta cta--tape">
     <div><div class="eyebrow">Opening your first cafe?</div><h2 style="margin-top:8px">Start a cafe without the guesswork</h2>
@@ -376,8 +425,9 @@
 <section id="contact"><div class="wrap">
   <div class="cta">
     <h2>Let's set up your cafe together</h2>
-    <p class="lead">Tell us your country, how many counters and tablets you have, and how you bill today. We'll show you OrdenZ with your own menu.</p>
+    <p class="lead">Book a free 15-minute demo and we'll show you OrdenZ with your own menu. Or tell us how many counters and tablets you have, and how you bill today.</p>
     <div class="actions">
+      <a class="btn btn-cta" href="/book-demo/">Book a free demo</a>
       {{#if whatsapp}}<a class="btn btn-wa" href="{{waLink}}?text=Hi%20OrdenZ%2C%20I%27d%20like%20a%20walk-through%20for%20my%20cafe." rel="noopener">Chat on WhatsApp</a>{{/if}}
       {{#if email}}<a class="btn btn-primary" href="mailto:{{email}}?subject=Hello%20{{company}}">Email us</a>{{/if}}
       {{#unless emailOrWhatsapp}}<span class="btn btn-ghost" style="cursor:default">Contact details coming soon</span>{{/unless}}

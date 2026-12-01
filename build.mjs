@@ -121,7 +121,8 @@ const pages = [
   { file: "my-pos.html", out: "my/pos/index.html", path: "/my/pos/", title: "Cafe POS Malaysia | Ring up a bill | OrdenZ", desc: `Ring up a sample bill on OrdenZ: Malaysia cafe POS from ${cfg.priceStarterMy} / month, 30-day Pro trial, offline counter, self-order, and DuitNow via approved Fiuu when connected.` },
   { file: "in-pos.html", out: "in/pos/index.html", path: "/in/pos/", title: "Cafe POS India | Ring up a bill | OrdenZ", desc: `Ring up a sample bill on OrdenZ: India cafe POS from ${cfg.priceStarterIn} / month, 30-day Pro trial, offline counter, self-order, and UPI when a payment gateway is connected.` },
   { file: "terms.html", out: "terms/index.html", path: "/terms/", title: "Terms of service", desc: "The agreement between your cafe and OrdenZ: plans, payments, your data and your responsibilities." },
-  { file: "book-demo.html", out: "book-demo/index.html", path: "/book-demo/", title: "Book a free cafe POS demo | OrdenZ", desc: "Book a free OrdenZ demo: a 20-minute online call, or a visit at your cafe in the Klang Valley." },
+  { file: "book-demo.html", out: "book-demo/index.html", path: "/book-demo/", title: "Book a free cafe POS demo | OrdenZ", desc: "Book a free OrdenZ demo: a 15-minute online call, or a visit at your cafe in the Klang Valley." },
+  { file: "pricing.html", out: "pricing/index.html", path: "/pricing/", title: "Cafe POS pricing, Malaysia and India | OrdenZ", desc: `OrdenZ plans: Free, Starter ${cfg.priceStarterMy} and Pro ${cfg.priceProMy} a month in Malaysia. No contract, 30 days of Pro free from your first real bill.` },
   { file: "support.html", out: "support/index.html", path: "/support/", title: "Help and support", desc: "How to reach the OrdenZ team: the Feedback button in the app, email, reply times and what to do if the internet is down." },
   { file: "privacy.html", out: "privacy/index.html", path: "/privacy/", title: "Privacy policy", desc: "What OrdenZ handles, why, and who sees it." },
   { file: "delete-account.html", out: "delete-account/index.html", path: "/delete-account/", title: "Delete your account", desc: "How to delete your OrdenZ cafe account and data." },
@@ -192,7 +193,7 @@ const collectScripts = (html) => { for (const m of html.matchAll(/<script\b(?![^
 for (const p of pages) {
   const source=fs.readFileSync(path.join(src,p.file),"utf8")
     .replace(/<!-- LIVE_DEMO_ONLY_START -->([\s\S]*?)<!-- LIVE_DEMO_ONLY_END -->/g, (_,body)=>cfg.demoUrl?body:"")
-    .replace("<!-- REGIONAL_PRICING -->",renderPricing(cfg.pricing,cfg.contactLink,cfg.appUrl));
+    .replace("<!-- REGIONAL_PRICING -->",renderPricing(cfg.pricing,"/book-demo/",cfg.appUrl));
   let html = render(source, { pageTitle: p.title, pageDesc: p.desc, pagePath: p.path, canonical: cfg.siteUrl + p.path });
   const faq = (p.file === "features.html" || p.file === "start-a-cafe.html" || p.file === "my-pos.html" || p.file === "in-pos.html") ? faqJsonLd(html) : null;
   html = withJsonLd(html, faq);

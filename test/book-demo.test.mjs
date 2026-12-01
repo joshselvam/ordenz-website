@@ -45,9 +45,9 @@ test('the build checks the booking links and the video ID', () => {
 });
 
 test('"Book a demo" buttons go to the booking page, and privacy lists the booking service', () => {
-  assert.match(read('src/features.html'), /href="\/book-demo\/">Book a demo/);
-  assert.match(read('src/demo.html'), /href="\/book-demo\/">Book a full walkthrough/);
-  assert.match(read('src/index.html'), /href="\/book-demo\/">Book a full walkthrough/);
+  assert.match(read('src/features.html'), /href="\/book-demo\/">Book a free demo/);
+  assert.match(read('src/demo.html'), /href="\/book-demo\/">Book a free demo/);
+  assert.match(read('src/index.html'), /href="\/book-demo\/">Book a free demo/);
   assert.match(read('src/privacy.html'), /Cal\.com, if you book a demo/);
   assert.match(read('src/privacy.html'), /booking calendar on our Book a demo page is loaded from Cal\.com/);
 });

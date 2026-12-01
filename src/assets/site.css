@@ -1262,3 +1262,38 @@ a.try:hover{transform:translateY(-2px);border-color:var(--s)}
 .book-privacy{color:var(--ink-2);font-size:14px;margin-top:24px}
 @media(max-width:900px){.book-steps{grid-template-columns:1fr 1fr}.book-main{grid-template-columns:1fr}.book-panel{order:-1}}
 @media(max-width:520px){.book-steps{gap:8px}.book-steps li{padding:10px 10px 10px 46px}.book-steps li:before{left:10px;top:11px;width:26px;height:26px}.book-steps span{font-size:13px}.book-facts{grid-template-columns:1fr 1fr 1fr}.book-facts b{font-size:17px}.book-cal{height:600px}.book-tabs label{padding:10px 6px;font-size:14px}}
+/* Pricing page */
+.price-more{padding:8px 0 56px}
+.price-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.price-cols h2,.price-faq-title{font-size:26px;margin:0 0 6px}
+.price-faq-title{margin-top:40px}
+.book-ticks--plain li:before{background:var(--surface-2);box-shadow:inset 0 0 0 2px var(--line-strong)}
+.price-more .book-faq{max-width:860px}
+.price-cta{margin-top:40px}
+@media(max-width:820px){.price-cols{grid-template-columns:1fr}}
+/* Home rework: price line, why cafes switch, pricing teaser, how it works */
+.hero-price{margin:10px 0 0;color:var(--ink-2);font-size:16px}.hero-price b{color:var(--ink);font-family:var(--display)}
+.home-why{padding:56px 0 24px}
+.home-why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+.home-why-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);overflow:hidden;display:flex;flex-direction:column}
+.home-why-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center top;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.home-why-card h3{font-size:19px;margin:14px 16px 6px}.home-why-card p{color:var(--ink-2);margin:0 16px 16px;font-size:15px}
+.home-price{padding:56px 0 40px}
+.home-price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:26px auto 18px;max-width:980px}
+.home-plan{position:relative;display:block;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);padding:20px}
+.home-plan:hover,.home-plan:focus-visible{border-color:var(--green)}
+.home-plan--best{border:2px solid var(--green)}
+.home-plan h3{font-size:20px}.home-plan p{color:var(--ink-2);margin:6px 0 0}
+.home-plan-price{display:flex;align-items:baseline;gap:6px}.home-plan-price b{font:800 32px var(--display);color:var(--ink);white-space:nowrap}.home-plan-price span{color:var(--ink-2)}
+.home-plan .plan-flag{position:absolute;top:-12px;right:16px}
+.home-steps .book-steps{max-width:1080px;margin:26px auto 0}
+.home-video{max-width:860px;margin:28px auto 0}
+.home-steps .actions{margin-top:22px}
+@media(max-width:980px){.home-why-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.home-price-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.home-why-grid{grid-template-columns:1fr}}
+/* Phone and tablet header: keep Book a demo visible beside the Menu button */
+.top-cta{display:none}.top-cta-short{display:none}
+@media(max-width:880px){.top-cta{display:inline-flex;margin-left:auto;min-height:44px;padding:8px 14px;font-size:15px;white-space:nowrap}.top-cta~.nav-toggle{margin-left:0}}
+@media(max-width:480px){.top-cta{padding:8px 12px}.nav-toggle-label{display:none}.nav-toggle{padding:8px 12px}}
+@media(max-width:360px){.top-cta-long{display:none}.top-cta-short{display:inline}.brand{font-size:20px}}
