@@ -1228,7 +1228,37 @@ a.try:hover{transform:translateY(-2px);border-color:var(--s)}
 .srp-cta{display:inline-block;font-size:12px;font-weight:700;padding:7px 12px;border-radius:8px;background:#0E5B49;color:#fff}
 @media(max-width:640px){.srp-body{grid-template-columns:1fr}.srp-rail{border-right:0;border-bottom:1px solid #D9DFD8}}
 
-.book-ways .way .btn{margin-top:auto;align-self:flex-start}
 .book-tip{color:var(--ink-2);margin-top:14px}
 .book-video{margin:18px 0 8px}.book-video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:18px;background:#000}.book-video figcaption{color:var(--ink-2);font-size:15px;margin-top:8px}
 .hero.book-hero .wrap{display:block;min-height:0!important;height:auto!important;padding:48px 0 40px!important}.hero.book-hero{padding:0!important;min-height:0!important}.book-hero .hero-copy{max-width:720px}
+
+/* Book a demo: steps strip, two-column booking area, tabs (CSS only), inline Cal.com calendar */
+.book-steps{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:bs}
+.book-steps li{counter-increment:bs;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 14px 14px 56px;display:flex;flex-direction:column;gap:2px}
+.book-steps li:before{content:counter(bs);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:var(--r-md);display:grid;place-items:center;background:var(--green);color:var(--on-green);font:800 15px var(--display)}
+.book-steps b{font-family:var(--display);font-size:17px;color:var(--ink)}.book-steps span{color:var(--ink-2);font-size:14px;line-height:1.35}
+.book-main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start;padding-top:8px;padding-bottom:36px}
+.book-why h2{font-size:26px}
+.book-ticks{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.book-ticks li{position:relative;padding-left:30px;color:var(--ink-2)}
+.book-ticks li:before{content:"";position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;background:var(--green-soft);box-shadow:inset 0 0 0 2px var(--green)}
+.book-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.book-facts div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:12px;display:flex;flex-direction:column}
+.book-facts b{font-family:var(--display);font-size:20px;color:var(--ink);white-space:nowrap}.book-facts span{color:var(--ink-2);font-size:13px}
+.book-who{color:var(--ink-2);margin-top:18px}
+.book-panel{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);padding:18px;box-shadow:0 12px 34px rgba(8,56,45,.08)}
+.book-radio{position:absolute;top:18px;left:18px;opacity:0;width:1px;height:1px;pointer-events:none}
+.book-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;background:var(--surface-2);border-radius:var(--r-pill);padding:4px}
+.book-tabs label{cursor:pointer;text-align:center;padding:10px 12px;border-radius:var(--r-pill);font-weight:700;color:var(--ink-2);white-space:nowrap}
+#book-kind-online:checked~.book-tabs label[for=book-kind-online],#book-kind-visit:checked~.book-tabs label[for=book-kind-visit]{background:var(--green);color:var(--on-green)}
+#book-kind-online:focus-visible~.book-tabs label[for=book-kind-online],#book-kind-visit:focus-visible~.book-tabs label[for=book-kind-visit]{outline:3px solid var(--green);outline-offset:2px}
+.book-pane{display:none;margin-top:14px}
+#book-kind-online:checked~.book-pane--online,#book-kind-visit:checked~.book-pane--visit{display:block}
+.book-pane-lead{color:var(--ink-2);margin:0 0 12px}
+.book-cal{display:block;width:100%;height:640px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--bg);margin-bottom:12px}
+.book-more{padding-bottom:56px}.book-more>h2{margin:40px 0 8px}.book-more>p{color:var(--ink-2);max-width:860px}.book-more .book-video,.book-more .steps-list,.book-more .book-faq{max-width:860px}
+.book-faq details{border-top:1px solid var(--line);padding:14px 0}.book-faq details:last-child{border-bottom:1px solid var(--line)}
+.book-faq summary{cursor:pointer;font-weight:700;color:var(--ink)}.book-faq p{color:var(--ink-2);margin:8px 0 0}
+.book-privacy{color:var(--ink-2);font-size:14px;margin-top:24px}
+@media(max-width:900px){.book-steps{grid-template-columns:1fr 1fr}.book-main{grid-template-columns:1fr}.book-panel{order:-1}}
+@media(max-width:520px){.book-steps{gap:8px}.book-steps li{padding:10px 10px 10px 46px}.book-steps li:before{left:10px;top:11px;width:26px;height:26px}.book-steps span{font-size:13px}.book-facts{grid-template-columns:1fr 1fr 1fr}.book-facts b{font-size:17px}.book-cal{height:600px}.book-tabs label{padding:10px 6px;font-size:14px}}

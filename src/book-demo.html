@@ -3,28 +3,60 @@
 <main id="main">
 <section class="hero hero--solo book-hero"><div class="wrap">
   <div class="hero-copy">
-    <span class="eyebrow">Book a demo</span>
+    <span class="eyebrow">Free demo</span>
     <h1>See OrdenZ with your own menu</h1>
-    <p class="lead">Free, no obligation. Pick a quick online call, or ask us to visit your cafe.</p>
+    <p class="lead">15 minutes online, or we come to your cafe. No obligation, and our prices are on the website.</p>
   </div>
+  <ol class="book-steps" aria-label="What happens next">
+    <li><b>Book</b><span>Pick a time below</span></li>
+    <li><b>Demo</b><span>15 min online or 30 min at your cafe</span></li>
+    <li><b>Set up</b><span>We import your menu with you</span></li>
+    <li><b>Go live</b><span>30 days of Pro free from your first real bill</span></li>
+  </ol>
 </div></section>
-<div class="wrap doc" style="max-width:960px;padding-top:28px">
-<div class="ways book-ways">
-  <div class="way" id="book-online"><span class="eyebrow">Online · 15 minutes</span><h3>Online demo</h3>
-    <p>A video call on your phone or laptop. We show the counter, kitchen screen and owner reports with a sample cafe, then answer your questions.</p>
-    <p>Pick a free slot and it is booked straight away.</p>
-    {{#if bookOnlineUrl}}<a class="btn btn-cta" href="{{bookOnlineUrl}}" target="_blank" rel="noopener">Pick a time</a>{{/if}}
-    {{#unless bookOnlineUrl}}<a class="btn btn-cta" href="mailto:{{email}}?subject=Online%20demo&amp;body=Cafe%20name%3A%0AArea%3A%0ATwo%20times%20that%20suit%20you%3A%0AWhatsApp%20number%20(optional)%3A">Pick a time</a>{{/unless}}
-  </div>
-  <div class="way" id="book-visit" data-for-country="MY"><span class="eyebrow">At your cafe · about 30 minutes</span><h3>Visit at your cafe</h3>
-    <p>We bring a tablet and set up part of your real menu with you. Klang Valley for now.</p>
-    <p>Tell us two or three times that suit you. We confirm within one working day, and we never come during your rush hours.</p>
-    {{#if bookVisitUrl}}<a class="btn btn-soft" href="{{bookVisitUrl}}" target="_blank" rel="noopener">Request a visit</a>{{/if}}
-    {{#unless bookVisitUrl}}<a class="btn btn-soft" href="mailto:{{email}}?subject=Cafe%20visit%20demo&amp;body=Cafe%20name%20and%20address%3A%0ATwo%20or%20three%20times%20that%20suit%20you%3A%0AWhatsApp%20number%20(optional)%3A">Request a visit</a>{{/unless}}
-  </div>
-</div>
-<p class="book-tip">Most owners pick <b>3 to 5 pm on a weekday</b>, after lunch and before dinner.</p>
 
+<section class="wrap book-main" aria-label="Book your demo">
+  <div class="book-why">
+    <h2>What you will see</h2>
+    <ul class="book-ticks">
+      <li>The counter: cash rounded to 5 sen, card and DuitNow QR</li>
+      <li>The kitchen screen and the token TV, live</li>
+      <li>"Can't make it": refund one item, even on a paid bill</li>
+      <li>Billing that carries on when the internet is down</li>
+      <li>Your sales and best sellers on your phone at night</li>
+    </ul>
+    <div class="book-facts">
+      <div><b>{{priceStarterMy}}</b><span>a month, Starter</span></div>
+      <div><b>30 days</b><span>of Pro free</span></div>
+      <div><b>No contract</b><span>monthly or yearly</span></div>
+    </div>
+    <p class="book-who">You meet Joshua, the founder. We build OrdenZ in Malaysia for cafes, coffee shops and food courts.</p>
+  </div>
+
+  <div class="book-panel">
+    <input type="radio" name="book-kind" id="book-kind-online" class="book-radio" checked>
+    <input type="radio" name="book-kind" id="book-kind-visit" class="book-radio" data-for-country="MY">
+    <div class="book-tabs">
+      <label for="book-kind-online" id="book-online">Online · 15 min</label>
+      <label for="book-kind-visit" id="book-visit" data-for-country="MY">At your cafe · 30 min</label>
+    </div>
+    <div class="book-pane book-pane--online">
+      <p class="book-pane-lead">A video call on your phone or laptop. Pick a free slot and it is booked straight away.</p>
+      {{#if bookOnlineUrl}}<iframe class="book-cal" src="{{bookOnlineUrl}}/embed?theme=light&amp;layout=month_view" title="Book an online demo" loading="lazy"></iframe>
+      <a class="btn btn-cta" href="{{bookOnlineUrl}}" target="_blank" rel="noopener">Pick a time</a>{{/if}}
+      {{#unless bookOnlineUrl}}<a class="btn btn-cta" href="mailto:{{email}}?subject=Online%20demo&amp;body=Cafe%20name%3A%0AArea%3A%0ATwo%20times%20that%20suit%20you%3A%0AWhatsApp%20number%20(optional)%3A">Pick a time</a>{{/unless}}
+    </div>
+    <div class="book-pane book-pane--visit" data-for-country="MY">
+      <p class="book-pane-lead">We bring a tablet and set up part of your real menu with you. Klang Valley for now. We confirm within one working day, and we never come during your rush hours.</p>
+      {{#if bookVisitUrl}}<iframe class="book-cal" src="{{bookVisitUrl}}/embed?theme=light&amp;layout=month_view" title="Request a cafe visit" loading="lazy"></iframe>
+      <a class="btn btn-soft" href="{{bookVisitUrl}}" target="_blank" rel="noopener">Request a visit</a>{{/if}}
+      {{#unless bookVisitUrl}}<a class="btn btn-soft" href="mailto:{{email}}?subject=Cafe%20visit%20demo&amp;body=Cafe%20name%20and%20address%3A%0ATwo%20or%20three%20times%20that%20suit%20you%3A%0AWhatsApp%20number%20(optional)%3A">Request a visit</a>{{/unless}}
+    </div>
+    <p class="book-tip">Most owners pick <b>3 to 5 pm on a weekday</b>, after lunch and before dinner.</p>
+  </div>
+</section>
+
+<div class="wrap book-more">
 <h2>While you wait</h2>
 <p>Get to know OrdenZ before the demo, so you come with your questions ready.</p>
 {{#if demoVideoId}}<figure class="book-video"><iframe src="https://www.youtube-nocookie.com/embed/{{demoVideoId}}?rel=0&amp;modestbranding=1" title="OrdenZ in a cafe, 90 seconds" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>One lunch rush on OrdenZ, 90 seconds, with Bahasa Melayu subtitles.</figcaption></figure>{{/if}}
@@ -40,7 +72,17 @@
   <li>How many counters and kitchen stations you run, such as kitchen, drinks and bakery.</li>
   <li>How guests pay today: cash, card, DuitNow QR or delivery apps.</li>
 </ul>
-<p>When you book, the booking service keeps your name, email and the time you chose so we can send the invite. See our <a href="/privacy/">privacy policy</a>.</p>
+
+<h2>Questions owners ask</h2>
+<div class="book-faq">
+  <details><summary>Is OrdenZ right for my cafe?</summary><p>It is built for cafes, coffee shops and food courts: counter billing, kitchen screens, tokens, table QR, stock and daily reports. One counter or several stalls, the demo shows how it fits.</p></details>
+  <details><summary>What hardware do I need?</summary><p>A browser device for the counter or kitchen, and a compatible Android tablet for the kiosk. A thermal printer and a token display are optional. Tell us your printer model and we check it; hardware is quoted separately.</p></details>
+  <details><summary>Does it work without internet?</summary><p>On Starter and Pro the counter keeps billing offline. Bills are saved on the tablet and sync when the connection returns. Table QR and online payments need internet.</p></details>
+  <details><summary>How does the free trial work?</summary><p>Setting up is free. You get 30 days of Pro from your first real bill, or from day 15 if you have not billed yet. Practice bills do not start the trial. There is no contract.</p></details>
+  <details data-for-country="MY"><summary>What does it cost after the trial?</summary><p>Starter is {{priceStarterMy}} a month and Pro is {{priceProMy}} a month. Pay yearly and you pay for 10 months. See <a href="/my/pos/">plans and extras</a>.</p></details>
+</div>
+
+<p class="book-privacy">When you book, the booking service keeps your name, email and the time you chose so we can send the invite. See our <a href="/privacy/">privacy policy</a>.</p>
 </div>
 </main>
 {{> footer}}

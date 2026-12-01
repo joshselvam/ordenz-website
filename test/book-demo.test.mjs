@@ -6,25 +6,35 @@ import { execFileSync } from 'node:child_process';
 const root = new URL('../', import.meta.url);
 const read = (f) => fs.readFileSync(new URL(f, root), 'utf8');
 
-test('the page offers an online demo and a cafe visit, and says when owners usually book', () => {
+test('the page offers an online demo and a cafe visit, with the steps, facts and when owners usually book', () => {
   const p = read('src/book-demo.html');
-  assert.match(p, /id="book-online"/);
-  assert.match(p, /Online · 15 minutes/);
-  assert.match(p, /id="book-visit" data-for-country="MY"/);
+  assert.match(p, /<ol class="book-steps" aria-label="What happens next">/);
+  for (const step of ['Book', 'Demo', 'Set up', 'Go live']) assert.match(p, new RegExp(`<li><b>${step}</b>`));
+  assert.match(p, /30 days of Pro free from your first real bill/);
+  assert.match(p, /<b>\{\{priceStarterMy\}\}<\/b><span>a month, Starter/);
+  assert.match(p, /<label for="book-kind-online" id="book-online">Online · 15 min<\/label>/);
+  assert.match(p, /<label for="book-kind-visit" id="book-visit" data-for-country="MY">At your cafe · 30 min<\/label>/);
+  assert.match(p, /<input type="radio" name="book-kind" id="book-kind-online" class="book-radio" checked>/);
   assert.match(p, /Klang Valley for now/);
   assert.match(p, /never come during your rush hours/);
   assert.match(p, /3 to 5 pm on a weekday/);
   assert.match(p, /href="\/demo\/">Try the live demo/);
   assert.match(p, /href="\/privacy\/">privacy policy/);
+  assert.match(p, /from day 15 if you have not billed yet\. Practice bills do not start the trial/);
+  assert.doesNotMatch(p, /<script/);
 });
 
-test('booking links open the scheduler when set, otherwise a prefilled email', () => {
+test('booking: inline calendar plus a new-tab link when set, otherwise a prefilled email', () => {
   const p = read('src/book-demo.html');
-  assert.match(p, /\{\{#if bookOnlineUrl\}\}<a class="btn btn-cta" href="\{\{bookOnlineUrl\}\}" target="_blank" rel="noopener">Pick a time<\/a>/);
+  assert.match(p, /\{\{#if bookOnlineUrl\}\}<iframe class="book-cal" src="\{\{bookOnlineUrl\}\}\/embed\?theme=light&amp;layout=month_view" title="Book an online demo" loading="lazy"><\/iframe>/);
+  assert.match(p, /<a class="btn btn-cta" href="\{\{bookOnlineUrl\}\}" target="_blank" rel="noopener">Pick a time<\/a>/);
   assert.match(p, /\{\{#unless bookOnlineUrl\}\}<a class="btn btn-cta" href="mailto:\{\{email\}\}\?subject=Online%20demo/);
-  assert.match(p, /\{\{#if bookVisitUrl\}\}<a class="btn btn-soft" href="\{\{bookVisitUrl\}\}"/);
+  assert.match(p, /\{\{#if bookVisitUrl\}\}<iframe class="book-cal" src="\{\{bookVisitUrl\}\}\/embed/);
+  assert.match(p, /<a class="btn btn-soft" href="\{\{bookVisitUrl\}\}" target="_blank" rel="noopener">Request a visit<\/a>/);
   assert.match(p, /\{\{#unless bookVisitUrl\}\}<a class="btn btn-soft" href="mailto:\{\{email\}\}\?subject=Cafe%20visit%20demo/);
   assert.match(p, /youtube-nocookie\.com\/embed\/\{\{demoVideoId\}\}/);
+  const css = read('src/assets/site.css');
+  assert.match(css, /#book-kind-online:checked~\.book-pane--online,#book-kind-visit:checked~\.book-pane--visit\{display:block\}/);
 });
 
 test('the build checks the booking links and the video ID', () => {
@@ -39,13 +49,14 @@ test('"Book a demo" buttons go to the booking page, and privacy lists the bookin
   assert.match(read('src/demo.html'), /href="\/book-demo\/">Book a full walkthrough/);
   assert.match(read('src/index.html'), /href="\/book-demo\/">Book a full walkthrough/);
   assert.match(read('src/privacy.html'), /Cal\.com, if you book a demo/);
+  assert.match(read('src/privacy.html'), /booking calendar on our Book a demo page is loaded from Cal\.com/);
 });
 
 test('the built page links to the configured booking pages (or the email fallback) and is in the sitemap', () => {
   execFileSync(process.execPath, ['build.mjs'], { cwd: root, stdio: 'ignore' });
   const html = read('dist/book-demo/index.html');
   const cfg = JSON.parse(read('site.config.json'));
-  if (cfg.bookOnlineUrl) assert.ok(html.includes(`href="${cfg.bookOnlineUrl}" target="_blank" rel="noopener">Pick a time`));
+  if (cfg.bookOnlineUrl) { assert.ok(html.includes(`href="${cfg.bookOnlineUrl}" target="_blank" rel="noopener">Pick a time`)); assert.ok(html.includes(`src="${cfg.bookOnlineUrl}/embed?theme=light&amp;layout=month_view"`)); }
   else assert.match(html, /href="mailto:[^"]+\?subject=Online%20demo/);
   if (cfg.bookVisitUrl) assert.ok(html.includes(`href="${cfg.bookVisitUrl}" target="_blank" rel="noopener">Request a visit`));
   if (cfg.demoVideoId) assert.ok(html.includes(`youtube-nocookie.com/embed/${cfg.demoVideoId}`));
