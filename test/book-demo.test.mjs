@@ -9,7 +9,7 @@ const read = (f) => fs.readFileSync(new URL(f, root), 'utf8');
 test('the page offers an online demo and a cafe visit, and says when owners usually book', () => {
   const p = read('src/book-demo.html');
   assert.match(p, /id="book-online"/);
-  assert.match(p, /Online · 20 minutes/);
+  assert.match(p, /Online · 15 minutes/);
   assert.match(p, /id="book-visit" data-for-country="MY"/);
   assert.match(p, /Klang Valley for now/);
   assert.match(p, /never come during your rush hours/);
@@ -41,9 +41,12 @@ test('"Book a demo" buttons go to the booking page, and privacy lists the bookin
   assert.match(read('src/privacy.html'), /Cal\.com, if you book a demo/);
 });
 
-test('the built page has the email fallback and is in the sitemap', () => {
+test('the built page links to the configured booking pages (or the email fallback) and is in the sitemap', () => {
   execFileSync(process.execPath, ['build.mjs'], { cwd: root, stdio: 'ignore' });
   const html = read('dist/book-demo/index.html');
-  assert.match(html, /href="mailto:[^"]+\?subject=Online%20demo/);
+  const cfg = JSON.parse(read('site.config.json'));
+  if (cfg.bookOnlineUrl) assert.ok(html.includes(`href="${cfg.bookOnlineUrl}" target="_blank" rel="noopener">Pick a time`));
+  else assert.match(html, /href="mailto:[^"]+\?subject=Online%20demo/);
+  if (cfg.bookVisitUrl) assert.ok(html.includes(`href="${cfg.bookVisitUrl}" target="_blank" rel="noopener">Request a visit`));
   assert.match(read('dist/sitemap.xml'), /\/book-demo\//);
 });
