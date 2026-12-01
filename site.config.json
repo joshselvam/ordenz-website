@@ -49,9 +49,13 @@
       }
     }
   },
-  "youtubeId": "2j3kzcZjG8c",
+  "youtubeId": "8gCt8fM1-VY",
   "youtubeIdIn": "rqN2818VETA",
   "adsTagId": "",
   "adsConvSignupClickLabel": "",
-  "adsConvDemoLabel": ""
+  "adsConvDemoLabel": "",
+  "bookOnlineUrl": "https://cal.com/ordenz/15min",
+  "bookVisitUrl": "https://cal.com/ordenz/30min",
+  "demoVideoId": "MXFZE41LhT0",
+  "tourVideoId": "8gCt8fM1-VY"
 }

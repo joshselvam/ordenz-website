@@ -1228,3 +1228,7 @@ a.try:hover{transform:translateY(-2px);border-color:var(--s)}
 .srp-cta{display:inline-block;font-size:12px;font-weight:700;padding:7px 12px;border-radius:8px;background:#0E5B49;color:#fff}
 @media(max-width:640px){.srp-body{grid-template-columns:1fr}.srp-rail{border-right:0;border-bottom:1px solid #D9DFD8}}
 
+.book-ways .way .btn{margin-top:auto;align-self:flex-start}
+.book-tip{color:var(--ink-2);margin-top:14px}
+.book-video{margin:18px 0 8px}.book-video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:18px;background:#000}.book-video figcaption{color:var(--ink-2);font-size:15px;margin-top:8px}
+.hero.book-hero .wrap{display:block;min-height:0!important;height:auto!important;padding:48px 0 40px!important}.hero.book-hero{padding:0!important;min-height:0!important}.book-hero .hero-copy{max-width:720px}
