@@ -48,18 +48,6 @@ test('booking links: only cal.com links change, theme and layout stay, a direct 
   assert.equal(withParams('/book-demo/', calParams({}, {})), '/book-demo/');
 });
 
-test('the booking-source script loads on every page; analytics stay off without a token', () => {
-  execFileSync(process.execPath, ['build.mjs'], { cwd: dir, stdio: 'ignore' });
-  for (const f of ['index.html', 'book-demo/index.html', 'pricing/index.html', 'my/pos/index.html', 'features/index.html']) {
-    const h = fs.readFileSync(path.join(dir, 'dist', f), 'utf8');
-    assert.match(h, /<script src="\/assets\/book-links\.js" defer><\/script>/, f);
-    assert.doesNotMatch(h, /cloudflareinsights/, f);
-  }
-  assert.doesNotMatch(fs.readFileSync(path.join(dir, 'dist/_headers'), 'utf8'), /cloudflareinsights/);
-  assert.doesNotMatch(fs.readFileSync(path.join(dir, 'dist/privacy/index.html'), 'utf8'), /Cloudflare Web Analytics/);
-  assert.match(fs.readFileSync(path.join(dir, 'dist/privacy/index.html'), 'utf8'), /the booking link tells Cal\.com how you found us/);
-});
-
 function buildCopyWith(token) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ordenz-site-'));
   for (const f of ['build.mjs', 'pricing.mjs', 'site.config.json']) fs.copyFileSync(path.join(dir, f), path.join(tmp, f));
@@ -69,6 +57,34 @@ function buildCopyWith(token) {
   fs.writeFileSync(path.join(tmp, 'site.config.json'), JSON.stringify(cfg, null, 2));
   return tmp;
 }
+
+test('the booking-source script loads on every page; analytics stay off without a token', () => {
+  const tmp = buildCopyWith('');
+  execFileSync(process.execPath, ['build.mjs'], { cwd: tmp, stdio: 'ignore' });
+  for (const f of ['index.html', 'book-demo/index.html', 'pricing/index.html', 'my/pos/index.html', 'features/index.html']) {
+    const h = fs.readFileSync(path.join(tmp, 'dist', f), 'utf8');
+    assert.match(h, /<script src="\/assets\/book-links\.js" defer><\/script>/, f);
+    assert.doesNotMatch(h, /cloudflareinsights/, f);
+  }
+  assert.doesNotMatch(fs.readFileSync(path.join(tmp, 'dist/_headers'), 'utf8'), /cloudflareinsights/);
+  assert.doesNotMatch(fs.readFileSync(path.join(tmp, 'dist/privacy/index.html'), 'utf8'), /Cloudflare Web Analytics/);
+  assert.match(fs.readFileSync(path.join(tmp, 'dist/privacy/index.html'), 'utf8'), /the booking link tells Cal\.com how you found us/);
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+test('the live config: Cloudflare Web Analytics on every page, CSP widened only for it', () => {
+  const cfg = JSON.parse(read('site.config.json'));
+  assert.match(cfg.cfAnalyticsToken, /^[a-f0-9]{32}$/);
+  execFileSync(process.execPath, ['build.mjs'], { cwd: dir, stdio: 'ignore' });
+  for (const f of ['index.html', 'book-demo/index.html', 'pricing/index.html', 'guide/index.html', '404.html']) {
+    const h = fs.readFileSync(path.join(dir, 'dist', f), 'utf8');
+    assert.equal((h.match(/static\.cloudflareinsights\.com\/beacon\.min\.js/g) || []).length, 1, `${f}: exactly one beacon, never counted twice`);
+  }
+  const headers = fs.readFileSync(path.join(dir, 'dist/_headers'), 'utf8');
+  assert.match(headers, /script-src 'self' https:\/\/static\.cloudflareinsights\.com /);
+  assert.match(headers, /connect-src 'self' https:\/\/cloudflareinsights\.com /);
+});
+
 
 test('with a Cloudflare token: beacon on every page, CSP allows only Cloudflare Insights, privacy says so', () => {
   const token = '0123456789abcdef0123456789abcdef';
