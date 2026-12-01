@@ -27,7 +27,7 @@ if(root?.dataset.pricingApi){fetch(root.dataset.pricingApi,{credentials:'omit',s
  // "Unlimited devices" with "999 devices" and dropped Pro marketing lines.
  let updated=0;for(const tier of ['starter','pro']){const plan=info.plans?.[tier],card=panel.querySelector('[data-plan="'+tier+'"]');if(!card)continue;if(!plan){card.querySelector('[data-price-monthly]').textContent='On request';card.querySelector('[data-price-annual]').textContent='On request';continue}if(!Number.isSafeInteger(plan.monthlyMinor)||!Number.isSafeInteger(plan.annualMinor))continue;const money=n=>new Intl.NumberFormat(region==='MY'?'en-MY':'en-IN',{style:'currency',currency:info.currency}).format(n/100);card.querySelector('h3').textContent=plan.label;card.querySelector('[data-price-monthly]').textContent=money(plan.monthlyMinor);card.querySelector('[data-price-annual]').textContent=money(plan.annualMinor);updated++}
  {const status=panel.querySelector('.pricing-status');
-  const refresh=updated===2?'Current approved public list prices':updated?'Published prices shown where available; other plans need a quote.':'Contact OrdenZ for a current quote';
+  const refresh=updated===2?'Current list prices':updated?'Published prices shown where available; other plans need a quote.':'Contact OrdenZ for a current quote';
   if(status)status.textContent=refresh;
   // Keep SSR legal/onboarding copy in .pricing-notice (MyInvois, DuitNow, India disclaimers).
   // Only prepend API notes when present; never replace the whole paragraph.
@@ -35,4 +35,4 @@ if(root?.dataset.pricingApi){fetch(root.dataset.pricingApi,{credentials:'omit',s
   if(notice&&data.notes){const body=notice.textContent.trim();if(!body.startsWith(data.notes))notice.textContent=data.notes+(body?' '+body:'');}
  }
  }
-}).catch(()=>{for(const panel of root.querySelectorAll('.pricing-panel')){const status=panel.querySelector('.pricing-status');if(status)status.textContent+=' · verify the current quote with OrdenZ'}})}
+}).catch(()=>{for(const panel of root.querySelectorAll('.pricing-panel')){const status=panel.querySelector('.pricing-status');if(status)status.textContent+=' · ask us for a current quote'}})}

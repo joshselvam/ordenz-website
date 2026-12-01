@@ -49,10 +49,12 @@ test("Live home ships Shift reel Cafe in motion with muted autoplay and short ch
   assert.match(home, /One shift\. Four screens\./);
   assert.match(home, /class="cim-chapters"/);
   assert.match(home, /class="cim-chapter"/);
-  assert.match(home, /Slim Starter covers the till, kiosk, kitchen and token screen \(up to 5 devices\)/);
-  assert.match(home, /other Pro tools stay on Pro/);
+  // The old 'Same app' block repeated the plans teaser; the teaser now carries the Starter/Pro split.
+  assert.match(home, /Up to 5 devices, unlimited orders, offline billing\./);
+  assert.match(home, /Unlimited devices, tables, recipes, catering and pickup slots\./);
+  assert.doesNotMatch(home, /id="products"|Slim Starter/);
   assert.doesNotMatch(home, /Just click to start|Start the preview|id="showStart"|id="showRestart"/);
-  assert.match(home, /Book a full walkthrough/);
+  assert.match(home, /Book a free demo/);
   assert.doesNotMatch(home, /Open the browser preview/);
   assert.doesNotMatch(home, /class="show-cafe"/);
   assert.doesNotMatch(home, /id="heroShow"[\s\S]*botanical-cafe\.webp/);
@@ -80,7 +82,7 @@ test("Demo page embeds the browser preview iframe with kiosk open", () => {
   assert.match(demo, /title="OrdenZ browser preview — kiosk open"/);
   assert.match(demo, /Open the preview full screen/);
   assert.match(demo, /class="pass-roles"/);
-  assert.match(demo, /Book a full walkthrough/);
+  assert.match(demo, /Book a free demo/);
   assert.doesNotMatch(demo, /Open the browser preview/);
   assert.match(css, /\.pass-roles\{/);
   assert.match(css, /\.pass-surface--embed\{/);

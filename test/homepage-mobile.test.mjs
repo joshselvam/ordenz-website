@@ -14,7 +14,7 @@ test("phone header uses a forest-mint menu button and keeps every public link", 
   assert.match(header, /id="siteNav"/);
   assert.match(header, /href="\/features\/"/);
   assert.match(header, /href="\/demo\/"/);
-  assert.match(header, /href="\/features\/#pricing"/);
+  assert.match(header, /href="\/pricing\/"/);
   assert.match(header, /href="\/start-a-cafe\/"/);
   assert.match(header, /href="\/guide\/"/);
   assert.match(header, /href="\/support\/"/);
@@ -118,8 +118,8 @@ test("homepage hero copy stays short and still names OrdenZ", () => {
   const home = read("src/index.html");
   assert.match(home, /Good orders\./);
   assert.match(home, /Great days\./);
-  assert.match(home, /OrdenZ runs the counter, guest tablet, kitchen and token screen/);
-  assert.match(home, /Cheap Android tablets/);
+  assert.match(home, /OrdenZ runs your counter, kitchen screen, guest kiosk and token TV/);
+  assert.match(home, /budget Android tablets/);
   assert.match(home, /Set up free\. 30 days of Pro from the first real bill, or from day 15\. Then Free \(1 paired device, 50 orders\/day\), unless you pick Starter or Pro\./);
   assert.doesNotMatch(home, /From the first coffee at 7 am/);
   assert.doesNotMatch(home, /self-order kiosk · kitchen screen/);

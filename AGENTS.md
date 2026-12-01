@@ -3,6 +3,10 @@
 Marketing site for OrdenZ, www.ordenz.com. Owner: Joshua (GitHub joshselvam). App repo: github.com/joshselvam/ordenz-app.
 Static site: `node build.mjs` builds `src/` into `dist/`; tests: `node --test test/*.test.mjs`. Also follow `.cursor/rules/working-loop.mdc`.
 
+## Marketing QA (every change to src/, pricing.mjs or the copy)
+
+Follow the skill `ordenz-website-marketing-qa` (`.agents/skills/` and `.cursor/skills/`). Before asking for a push, run `node scripts/site-audit.mjs` (every page × 8 sizes × dark/light; 0 blocking findings) and `node scripts/align-check.mjs`, and look at the 1440 and 390 screenshots yourself. Plain words for a cafe owner, no claims we cannot prove, and each country shows only its own money, payments and tax.
+
 ## Branches, commits and pushes
 
 - `main` is protected in both repos (GitHub ruleset "Protect main"): no direct pushes, no force pushes, no deleting `main` or `qa`. Every change reaches `main` through a pull request.

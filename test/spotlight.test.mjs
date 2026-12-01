@@ -28,7 +28,7 @@ test('spotlight lines stay short and keep the plan truths',()=>{
   for(const [,h] of spot.matchAll(/<h3[^>]*>([^<]+)<\/h3>/g))assert.ok(h.split(/\s+/).length<=7,`too long: ${h}`);
   assert.match(spot,/Specials need the yearly Ads add-on/);
   assert.match(spot,/It does not speak/);
-  assert.match(spot,/Always chimes\. Speaks only when the owner turns on Speak the token/);
+  assert.match(spot,/Always chimes\. Reads numbers aloud only if you turn on Speak the token/);
   assert.match(spot,/A working sheet, not a filing/);
 });
 

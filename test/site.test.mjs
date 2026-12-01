@@ -4,12 +4,12 @@ import {test} from 'node:test';import assert from 'node:assert/strict';import fs
 const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
 test('the hero video is muted, inline and has a poster, so it can start silently on phones',()=>{const h=read('src/index.html');assert.match(h,/<video id="promoVideo" muted loop playsinline preload="none" poster="\/assets\/video\/ordenz-one-day-v3\.jpg"/);assert.match(h,/src="\/assets\/video\/ordenz-one-day-v3\.mp4" type="video\/mp4"/);assert.match(h,/src="\/assets\/video\/ordenz-one-day-v3\.webm" type="video\/webm"/);assert.match(h,/id="promoSound"/);assert.match(h,/Watch with sound/);assert.ok(!/<video[^>]*\bautoplay\b/.test(h),'autoplay is switched on by motion.js only when motion and data saving allow it');});
 test('video files exist and stay small enough for the host',()=>{for(const f of ['ordenz-one-day-v3.mp4','ordenz-one-day-v3.webm','ordenz-one-day-v3.jpg']){const s=fs.statSync(new URL('../src/assets/video/'+f,import.meta.url)).size;assert.ok(s>1000&&s<20*1024*1024,f)}});
-test('the security policy allows our own video, same-origin demo embed, and only the privacy-enhanced YouTube player',()=>{const c=read('src/_headers');assert.match(c,/media-src 'self'/);assert.match(c,/frame-src 'self' https:\/\/www\.youtube-nocookie\.com;/);assert.ok(!/frame-src[^;]*\*/.test(c));assert.match(c,/Permissions-Policy: camera=\(\), geolocation=\(\), microphone=\(\)/);assert.doesNotMatch(c,/geolocation=\(self\)/);assert.match(c,/Strict-Transport-Security: max-age=31536000; includeSubDomains/);assert.match(c,/Cross-Origin-Opener-Policy: same-origin/);assert.match(c,/Cross-Origin-Resource-Policy: same-origin/);});
+test('the security policy allows our own video, same-origin demo embed, the privacy-enhanced YouTube player and the Cal.com booking calendar only',()=>{const c=read('src/_headers');assert.match(c,/media-src 'self'/);assert.match(c,/frame-src 'self' https:\/\/www\.youtube-nocookie\.com https:\/\/cal\.com https:\/\/app\.cal\.com;/);assert.ok(!/frame-src[^;]*\*/.test(c));assert.match(c,/Permissions-Policy: camera=\(\), geolocation=\(\), microphone=\(\)/);assert.doesNotMatch(c,/geolocation=\(self\)/);assert.match(c,/Strict-Transport-Security: max-age=31536000; includeSubDomains/);assert.match(c,/Cross-Origin-Opener-Policy: same-origin/);assert.match(c,/Cross-Origin-Resource-Policy: same-origin/);});
 test('motion respects reduced-motion and data saving, and only accepts a real YouTube ID',()=>{const j=read('src/assets/motion.js');assert.match(j,/prefers-reduced-motion: reduce/);assert.match(j,/saveData/);assert.match(j,/\^\[A-Za-z0-9_-\]\{11\}\$/);assert.match(j,/youtube-nocookie\.com\/embed\//);assert.ok(!/innerHTML|outerHTML|insertAdjacentHTML|document\.write/.test(j),'builds no HTML from strings');});
 test('features and FAQs match current DuitNow, delivery and referral behaviour',()=>{
   const f=read('src/features.html');
   assert.match(f,/approved Fiuu Offline Payment merchant/);
-  assert.match(f,/signed webhook/);
+  assert.match(f,/only once that partner is connected for your cafe/);assert.match(f,/Automatic live orders are not connected/);assert.doesNotMatch(f,/webhook secret|signed webhook/,'no server jargon on a marketing page');
   assert.match(f,/plus that app's mark-up/);
   assert.match(read('src/help.html'),/plus that app's mark-up/);
   assert.match(read('src/privacy.html'),/plus that app's mark-up/);
@@ -25,8 +25,8 @@ test('features and FAQs match current DuitNow, delivery and referral behaviour',
   assert.match(home,/RM200 of float/);
   assert.match(home,/records that app commission/);
   assert.doesNotMatch(home,/keeps the commission/);
-  assert.match(home,/signed webhook/);
-  assert.match(home,/Book a full walkthrough/);
+  assert.match(home,/lands on the kitchen screen once that app is connected/);assert.doesNotMatch(home,/signed webhook/);
+  assert.match(home,/Book a free demo/);
   assert.doesNotMatch(home,/Open the browser preview/);
   assert.match(home,/ways to sign in/);
   assert.match(home,/All-rounder/);
@@ -36,7 +36,7 @@ test('features and FAQs match current DuitNow, delivery and referral behaviour',
   assert.match(f,/natural voice/);
   assert.match(f,/says the token number only, in the language that guest chose on the kiosk \(or the cafe's first language\), such as "Token 1 4"/);
   assert.match(f,/does not read the dish names/);
-  assert.match(f,/A sold-out dish is not the photo on a menu slide/);
+  assert.match(f,/Sold-out dishes drop off the slides by themselves/);
   assert.match(f,/About N min/);
   assert.match(f,/kiosk hides card payment when no terminal is saved/);
   assert.match(f,/Included GST is labelled as included/);
@@ -129,7 +129,7 @@ test('the home hero slideshow has four scenes and the video tag does not autopla
   assert.match(h,/id="promoSound"/);
   assert.doesNotMatch(h,/id="promoSound" hidden/);
   assert.doesNotMatch(h,/Open the browser preview/);
-  assert.match(h,/Book a full walkthrough/);
+  assert.match(h,/Book a free demo/);
   const j=read('src/assets/motion.js');
   assert.match(j,/heroShow/);
   assert.match(j,/pointerenter/);
