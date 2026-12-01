@@ -203,6 +203,9 @@ for (const p of pages) {
 }
 const demo = path.join(src, "demo", "index.html");
 if (fs.existsSync(demo)) collectScripts(fs.readFileSync(demo, "utf8"));
+// Cloudflare Web Analytics (cookieless). Off until a site token is set; the CSP widens only then.
+cfg.cfAnalyticsToken = String(cfg.cfAnalyticsToken || "").trim();
+if (cfg.cfAnalyticsToken && !/^[a-f0-9]{32}$/.test(cfg.cfAnalyticsToken)) throw new Error("site.config.json cfAnalyticsToken must be the 32-character token from Cloudflare Web Analytics");
 cfg.cspScriptHashes = [...inlineScripts].map((s) => `'sha256-${crypto.createHash("sha256").update(s).digest("base64")}'`).join(" ");
 
 copyDir(path.join(src, "assets"), path.join(out, "assets"));
@@ -227,6 +230,9 @@ for (const f of ["_headers", "_redirects", "robots.txt"]) {
     ].join("; ");
     text += `\n\n/my/pos/\n  Content-Security-Policy: ${adsCsp}\n/my/pos/*\n  Content-Security-Policy: ${adsCsp}\n`;
     text += `\n/in/pos/\n  Content-Security-Policy: ${adsCsp}\n/in/pos/*\n  Content-Security-Policy: ${adsCsp}\n`;
+  }
+  if (f === "_headers" && cfg.cfAnalyticsToken) {
+    text = text.replace(/script-src 'self'/g, "script-src 'self' https://static.cloudflareinsights.com").replace(/connect-src 'self'/g, "connect-src 'self' https://cloudflareinsights.com");
   }
   fs.writeFileSync(path.join(out, f), text);
 }
