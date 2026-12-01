@@ -4,6 +4,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 const root = new URL('../', import.meta.url);
 const read = (f) => fs.readFileSync(new URL(f, root), 'utf8');
 
@@ -21,7 +23,7 @@ test('header and footer lead to the booking page and the pricing page', () => {
 test('home: price line, why cafes switch, plans teaser and how it works, all ending in Book a free demo', () => {
   const home = read('src/index.html');
   assert.match(home, /<a class="btn btn-cta" href="\/book-demo\/">Book a free demo<\/a>/);
-  assert.match(home, /From <b>\{\{priceStarterMy\}\}<\/b> a month · 30 days of Pro free · no contract/);
+  assert.match(home, /From <b>\{\{priceStarterMy\}\}<\/b> a month\. No contract\./);
   assert.match(home, /From <b>\{\{priceStarterIn\}\}<\/b> a month/);
   for (const h of ['Queue at the counter?', 'Shouting orders to the kitchen?', 'Drawer never matches?', 'Internet down at lunch?']) assert.ok(home.includes(`<h3>${h}</h3>`), h);
   assert.match(home, /Cash is rounded to 5 sen/);
@@ -60,4 +62,57 @@ test('every public page offers Book a free demo; ads pages keep the trial first 
     assert.equal((s.match(/<a class="btn btn-ghost js-utm" href="\/book-demo\/" data-utm-pass>Book a free demo<\/a>/g) || []).length, 2, f);
     assert.ok(s.indexOf('data-ads-conv="signup">Start free trial') < s.indexOf('href="/book-demo/" data-utm-pass'), f);
   }
+});
+
+test('no built page shows raw template code (nested {{#if}} is not supported by build.mjs)', () => {
+  const dir = fileURLToPath(root);
+  execFileSync(process.execPath, ['build.mjs'], { cwd: dir, stdio: 'ignore' });
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.html') ? [path.join(d, e.name)] : []);
+  const bad = walk(path.join(dir, 'dist')).filter(f => /\{\{[#/>]?\s*[A-Za-z]/.test(fs.readFileSync(f, 'utf8')));
+  assert.deepEqual(bad.map(f => path.relative(dir, f)), []);
+});
+
+test('pricing cards: the Recommended badge does not push the Pro title down', () => {
+  const css = fs.readFileSync(new URL('src/assets/site.css', root), 'utf8');
+  assert.match(css, /\.card\.plan\{position:relative\}\.card\.plan \.plan-flag\{position:absolute;top:-12px;right:18px;margin:0\}/);
+});
+
+test('every internal link and image on the built site points to a file that exists', () => {
+  const dir = fileURLToPath(root);
+  execFileSync(process.execPath, ['build.mjs'], { cwd: dir, stdio: 'ignore' });
+  const dist = path.join(dir, 'dist');
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
+  const files = new Set(walk(dist).map(f => '/' + path.relative(dist, f).split(path.sep).join('/')));
+  const ok = u => { u = u.split('#')[0].split('?')[0]; return !u || files.has(u) || files.has(u.replace(/\/?$/, '/index.html')) || files.has(u + '.html'); };
+  const broken = [];
+  for (const f of [...files].filter(f => f.endsWith('.html'))) {
+    const html = fs.readFileSync(path.join(dist, f), 'utf8');
+    for (const [, u] of html.matchAll(/(?:href|src)="(\/[^"/][^"]*|\/)"/g)) if (!ok(u)) broken.push(`${f} -> ${u}`);
+  }
+  assert.deepEqual(broken, []);
+});
+
+test('every page title carries the OrdenZ name', () => {
+  const b = fs.readFileSync(new URL('build.mjs', root), 'utf8');
+  for (const [, t] of b.matchAll(/title: "([^"]+)"/g)) assert.match(t, /OrdenZ/, t);
+});
+
+test('single-column grids on small screens can shrink (guide topic strip and booking facts stayed off screen)', () => {
+  const css = fs.readFileSync(new URL('src/assets/site.css', root), 'utf8');
+  // A plain 1fr column cannot get narrower than its widest child: the guide's one-row topic strip
+  // (about 6,700px) pushed the whole guide off screen on phones and tablets (live on main until Dec 2026).
+  assert.match(css, /\.g-layout\{grid-template-columns:minmax\(0,1fr\)\}/);
+  assert.match(css, /\.book-main\{grid-template-columns:minmax\(0,1fr\)\}/);
+  assert.match(css, /\.book-facts\{display:grid;grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+  assert.doesNotMatch(css, /\.g-layout\{grid-template-columns:1fr\}|\.book-main\{grid-template-columns:1fr\}/);
+});
+
+test('no doubled phrases in the page copy (e.g. "with your own menu with your own menu")', () => {
+  const dir = fileURLToPath(root);
+  const bad = [];
+  for (const f of fs.readdirSync(path.join(dir, 'src')).filter(f => f.endsWith('.html'))) {
+    const text = fs.readFileSync(path.join(dir, 'src', f), 'utf8').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    for (const m of text.matchAll(/\b((?:\w+ ){3}\w+) \1\b/g)) bad.push(`${f}: ${m[1]}`);
+  }
+  assert.deepEqual(bad, []);
 });

@@ -25,7 +25,7 @@ test("MY ads LP is ring-up-a-bill with honest claims and config prices only", ()
   assert.match(h, /class="lp-trust-list"/);
   assert.doesNotMatch(h, /lp-dark-strip|lp-dark-list/);
   assert.match(h, /30-day Pro trial/);
-  assert.match(h, /open with email/);
+  assert.match(h, /sign up with email/);
   assert.match(h, /first real bill/);
   assert.match(h, /day 15/);
   assert.match(h, /12 months for the price of 10/);

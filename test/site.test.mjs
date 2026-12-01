@@ -9,7 +9,7 @@ test('motion respects reduced-motion and data saving, and only accepts a real Yo
 test('features and FAQs match current DuitNow, delivery and referral behaviour',()=>{
   const f=read('src/features.html');
   assert.match(f,/approved Fiuu Offline Payment merchant/);
-  assert.match(f,/signed webhook/);
+  assert.match(f,/only once that partner is connected for your cafe/);assert.match(f,/Automatic live orders are not connected/);assert.doesNotMatch(f,/webhook secret|signed webhook/,'no server jargon on a marketing page');
   assert.match(f,/plus that app's mark-up/);
   assert.match(read('src/help.html'),/plus that app's mark-up/);
   assert.match(read('src/privacy.html'),/plus that app's mark-up/);
@@ -25,7 +25,7 @@ test('features and FAQs match current DuitNow, delivery and referral behaviour',
   assert.match(home,/RM200 of float/);
   assert.match(home,/records that app commission/);
   assert.doesNotMatch(home,/keeps the commission/);
-  assert.match(home,/signed webhook/);
+  assert.match(home,/lands on the kitchen screen once that app is connected/);assert.doesNotMatch(home,/signed webhook/);
   assert.match(home,/Book a free demo/);
   assert.doesNotMatch(home,/Open the browser preview/);
   assert.match(home,/ways to sign in/);
@@ -36,7 +36,7 @@ test('features and FAQs match current DuitNow, delivery and referral behaviour',
   assert.match(f,/natural voice/);
   assert.match(f,/says the token number only, in the language that guest chose on the kiosk \(or the cafe's first language\), such as "Token 1 4"/);
   assert.match(f,/does not read the dish names/);
-  assert.match(f,/A sold-out dish is not the photo on a menu slide/);
+  assert.match(f,/Sold-out dishes drop off the slides by themselves/);
   assert.match(f,/About N min/);
   assert.match(f,/kiosk hides card payment when no terminal is saved/);
   assert.match(f,/Included GST is labelled as included/);
