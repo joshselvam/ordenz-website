@@ -70,7 +70,8 @@ test('features, guide and demo use shipped tab names from the app',()=>{
  assert.match(features,/Stock &amp; Intake/);
  assert.match(features,/eyebrow">Voice &amp; AI ordering · Pro</);
  assert.match(features,/eyebrow">Marketing · paid extras</);
- assert.match(features,/Voice &amp; AI, Recipes, Intake, Bulk, TableTurn/);
+ // The 'What extras can I add?' answer moved with the long FAQ to the guide (Dec 2026).
+ assert.match(help,/What extras can I add\?<\/summary><p>[^<]*Voice &amp; AI, Recipes, Intake, Bulk, TableTurn/);
  assert.match(help,/Pro tools \(Voice &amp; AI, Recipes, Intake, Bulk, TableTurn/);
  // Photo/Swiggy menu import is Pro voiceAi, not a yearly paid Marketing add-on.
  {
@@ -80,7 +81,8 @@ test('features, guide and demo use shipped tab names from the app',()=>{
     assert.doesNotMatch(mkt, /Import menu items from a photo|Swiggy\/Zomato screenshot|Grab\/foodpanda screenshot/);
     assert.match(mkt, /<b>Ads<\/b> yearly add-on/);
   }
-  assert.match(features, /Paid extras — loyalty, campaigns, Ads, delivery pack/);
+  // This answer moved with the long FAQ to the guide (Dec 2026).
+  assert.match(help, /Paid extras — loyalty, campaigns, Ads, delivery pack/);
   assert.match(help, /Paid extras \(loyalty, campaigns, Ads, delivery pack/);
   assert.match(read('src/index.html'), /Cafe ads need the yearly Ads add-on/);
   assert.doesNotMatch(read('src/index.html'), /Ads on the left if the owner turns them on in House/);

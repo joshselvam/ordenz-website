@@ -116,3 +116,21 @@ test('no doubled phrases in the page copy (e.g. "with your own menu with your ow
   }
   assert.deepEqual(bad, []);
 });
+
+test('features page leads to a demo: short buying FAQ, one mid-page prompt, ends on Book a free demo; the long FAQ lives in the guide', () => {
+  const f = fs.readFileSync(new URL('src/features.html', root), 'utf8');
+  const g = fs.readFileSync(new URL('src/help.html', root), 'utf8');
+  const faq = f.slice(f.indexOf('<section id="faq">'), f.indexOf('</section>', f.indexOf('<section id="faq">')));
+  const asked = [...faq.matchAll(/<summary>([^<]+)<\/summary>/g)].map((m) => m[1]);
+  assert.equal(new Set(asked).size, 10, 'ten buying questions on Features');
+  for (const q of ['Does it work without internet?', 'Which payments are supported?', 'How do the Pro trial and billing work?', 'What should I budget beyond the plan?', 'Can I move from another POS?']) assert.ok(asked.includes(q), q);
+  assert.match(faq, /href="\/guide\/#faq"/);
+  const moved = g.slice(g.indexOf('<article class="g-topic" id="faq"'), g.indexOf('</article>', g.indexOf('<article class="g-topic" id="faq"')));
+  assert.equal((moved.match(/<details/g) || []).length, 27, 'the other 27 answers moved, none lost');
+  for (const q of ['Which licences do I need to open a cafe?', 'What is TableTurn?', 'Can I take bulk and catering orders?', 'Which connections need extra setup?']) assert.ok(moved.includes(q), q);
+  for (const q of asked) assert.ok(!moved.includes(`<summary>${q}</summary>`), `not in both places: ${q}`);
+  assert.equal((f.match(/class="feature-cta"/g) || []).length, 1);
+  const last = f.slice(f.lastIndexOf('<section'));
+  assert.match(last, /<h2>See OrdenZ at your cafe<\/h2>[\s\S]*Book a free demo/, 'page ends on the demo');
+  assert.doesNotMatch(f, /<p class="trial">/, 'trial rule is said once, in the FAQ, not again in the hero');
+});

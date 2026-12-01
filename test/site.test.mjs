@@ -9,7 +9,8 @@ test('motion respects reduced-motion and data saving, and only accepts a real Yo
 test('features and FAQs match current DuitNow, delivery and referral behaviour',()=>{
   const f=read('src/features.html');
   assert.match(f,/approved Fiuu Offline Payment merchant/);
-  assert.match(f,/only once that partner is connected for your cafe/);assert.match(f,/Automatic live orders are not connected/);assert.doesNotMatch(f,/webhook secret|signed webhook/,'no server jargon on a marketing page');
+  // 'Which connections need extra setup?' moved with the long FAQ to the guide (Dec 2026).
+  assert.match(read('src/help.html'),/Which connections need extra setup\?<\/summary><p>[^\n]*only once that partner is connected for your cafe/);assert.match(f,/Automatic live orders are not connected/);assert.doesNotMatch(f,/webhook secret|signed webhook/,'no server jargon on a marketing page');
   assert.match(f,/plus that app's mark-up/);
   assert.match(read('src/help.html'),/plus that app's mark-up/);
   assert.match(read('src/privacy.html'),/plus that app's mark-up/);

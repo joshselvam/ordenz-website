@@ -412,6 +412,8 @@ a.try:hover{transform:translateY(-2px);border-color:var(--s)}
 .callout{margin-top:20px;padding:16px 20px;border-radius:14px;background:color-mix(in srgb,var(--saffron) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--saffron) 45%,var(--line));color:var(--ink)}
 .sources{font-size:15px;color:var(--muted)}.sources a{color:var(--ink-2)}
 .faq-group{margin-top:36px}.faq-group h3{font-size:24px}
+.faq-more{margin-top:22px}.g-faq-h{font-size:20px;margin:24px 0 10px}
+.feature-cta{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:48px 0 8px;padding:22px 26px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}.feature-cta p{margin:0;max-width:640px}
 .doc a:not(.btn),.faq a,details a{color:var(--green);text-underline-offset:3px}
 
 /* Cafe in motion — live homepage (Shift reel) */
