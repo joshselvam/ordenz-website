@@ -1255,7 +1255,7 @@ a.try:hover{transform:translateY(-2px);border-color:var(--s)}
 .book-pane{display:none;margin-top:14px}
 #book-kind-online:checked~.book-pane--online,#book-kind-visit:checked~.book-pane--visit{display:block}
 .book-pane-lead{color:var(--ink-2);margin:0 0 12px}
-.book-cal{display:block;width:100%;height:640px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--bg);margin-bottom:12px}
+.book-cal-wrap{position:relative;margin-bottom:12px}.book-cal-loading{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:var(--muted);font-size:15px;pointer-events:none}.book-cal{position:relative;display:block;width:100%;height:640px;border:1px solid var(--line);border-radius:var(--r-lg);background:transparent}
 .book-more{padding-bottom:56px}.book-more>h2{margin:40px 0 8px}.book-more>p{color:var(--ink-2);max-width:860px}.book-more .book-video,.book-more .steps-list,.book-more .book-faq{max-width:860px}
 .book-faq details{border-top:1px solid var(--line);padding:14px 0}.book-faq details:last-child{border-bottom:1px solid var(--line)}
 .book-faq summary{cursor:pointer;font-weight:700;color:var(--ink)}.book-faq p{color:var(--ink-2);margin:8px 0 0}

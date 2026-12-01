@@ -42,13 +42,13 @@
     </div>
     <div class="book-pane book-pane--online">
       <p class="book-pane-lead">A video call on your phone or laptop. Pick a free slot and it is booked straight away.</p>
-      {{#if bookOnlineUrl}}<iframe class="book-cal" src="{{bookOnlineUrl}}/embed?theme=light&amp;layout=month_view" title="Book an online demo" loading="lazy"></iframe>
+      {{#if bookOnlineUrl}}<div class="book-cal-wrap"><p class="book-cal-loading" aria-hidden="true">Loading calendar…</p><iframe class="book-cal" src="{{bookOnlineUrl}}?theme=light&amp;layout=month_view" title="Book an online demo" loading="lazy"></iframe></div>
       <a class="btn btn-cta" href="{{bookOnlineUrl}}" target="_blank" rel="noopener">Pick a time</a>{{/if}}
       {{#unless bookOnlineUrl}}<a class="btn btn-cta" href="mailto:{{email}}?subject=Online%20demo&amp;body=Cafe%20name%3A%0AArea%3A%0ATwo%20times%20that%20suit%20you%3A%0AWhatsApp%20number%20(optional)%3A">Pick a time</a>{{/unless}}
     </div>
     <div class="book-pane book-pane--visit" data-for-country="MY">
       <p class="book-pane-lead">We bring a tablet and set up part of your real menu with you. Klang Valley for now. We confirm within one working day, and we never come during your rush hours.</p>
-      {{#if bookVisitUrl}}<iframe class="book-cal" src="{{bookVisitUrl}}/embed?theme=light&amp;layout=month_view" title="Request a cafe visit" loading="lazy"></iframe>
+      {{#if bookVisitUrl}}<div class="book-cal-wrap"><p class="book-cal-loading" aria-hidden="true">Loading calendar…</p><iframe class="book-cal" src="{{bookVisitUrl}}?theme=light&amp;layout=month_view" title="Request a cafe visit" loading="lazy"></iframe></div>
       <a class="btn btn-soft" href="{{bookVisitUrl}}" target="_blank" rel="noopener">Request a visit</a>{{/if}}
       {{#unless bookVisitUrl}}<a class="btn btn-soft" href="mailto:{{email}}?subject=Cafe%20visit%20demo&amp;body=Cafe%20name%20and%20address%3A%0ATwo%20or%20three%20times%20that%20suit%20you%3A%0AWhatsApp%20number%20(optional)%3A">Request a visit</a>{{/unless}}
     </div>
