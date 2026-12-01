@@ -30,7 +30,7 @@ test('booking links open the scheduler when set, otherwise a prefilled email', (
 test('the build checks the booking links and the video ID', () => {
   const b = read('build.mjs');
   assert.match(b, /bookOnlineUrl", "bookVisitUrl"\]\) if \(cfg\[k\] && new URL\(cfg\[k\]\)\.protocol !== "https:"\)/);
-  assert.match(b, /demoVideoId && !\/\^\[A-Za-z0-9_-\]\{11\}\$\/\.test/);
+  assert.match(b, /\["demoVideoId", "tourVideoId"\]\) if \(cfg\[k\] && !\/\^\[A-Za-z0-9_-\]\{11\}\$\/\.test/);
   assert.match(b, /file: "book-demo\.html", out: "book-demo\/index\.html", path: "\/book-demo\/"/);
 });
 
@@ -48,5 +48,8 @@ test('the built page links to the configured booking pages (or the email fallbac
   if (cfg.bookOnlineUrl) assert.ok(html.includes(`href="${cfg.bookOnlineUrl}" target="_blank" rel="noopener">Pick a time`));
   else assert.match(html, /href="mailto:[^"]+\?subject=Online%20demo/);
   if (cfg.bookVisitUrl) assert.ok(html.includes(`href="${cfg.bookVisitUrl}" target="_blank" rel="noopener">Request a visit`));
+  if (cfg.demoVideoId) assert.ok(html.includes(`youtube-nocookie.com/embed/${cfg.demoVideoId}`));
+  if (cfg.tourVideoId) assert.ok(html.includes(`youtube.com/watch?v=${cfg.tourVideoId}`));
+  assert.match(html, /so you come with your questions ready/);
   assert.match(read('dist/sitemap.xml'), /\/book-demo\//);
 });

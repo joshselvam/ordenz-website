@@ -36,7 +36,7 @@ cfg.waLink = cfg.whatsapp ? `https://wa.me/${cfg.waNumberIN}` : "";
 cfg.contactLink = cfg.email ? `mailto:${cfg.email}` : cfg.waLink || "#contact";
 // Book-a-demo links: an https booking page (e.g. Cal.com) or empty for the email fallback; the video is a YouTube ID only.
 for (const k of ["bookOnlineUrl", "bookVisitUrl"]) if (cfg[k] && new URL(cfg[k]).protocol !== "https:") throw new Error(`${k} must be an https link`);
-if (cfg.demoVideoId && !/^[A-Za-z0-9_-]{11}$/.test(cfg.demoVideoId)) throw new Error("demoVideoId must be an 11-character YouTube ID");
+for (const k of ["demoVideoId", "tourVideoId"]) if (cfg[k] && !/^[A-Za-z0-9_-]{11}$/.test(cfg[k])) throw new Error(`${k} must be an 11-character YouTube ID`);
 // Ads LP price labels (list prices from site.config — do not invent amounts)
 const myMonthly = cfg.pricing?.MY?.monthly || {};
 if (!Number.isSafeInteger(myMonthly.starter) || !Number.isSafeInteger(myMonthly.pro)) {
