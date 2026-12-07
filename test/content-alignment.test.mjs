@@ -68,38 +68,38 @@ test('features, guide and demo use shipped tab names from the app',()=>{
  for(const label of screens)assert.match(features,new RegExp(label.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));
  assert.match(features,/New → Preparing → Ready → Served/);
  assert.match(features,/Stock &amp; Intake/);
- assert.match(features,/eyebrow">Voice &amp; AI ordering · Pro</);
- assert.match(features,/eyebrow">Marketing · paid extras</);
+ assert.match(features,/eyebrow">Voice &amp; AI ordering · Essentials</);
+ assert.match(features,/eyebrow">Marketing · Pro or paid extras</);
  // The 'What extras can I add?' answer moved with the long FAQ to the guide (Dec 2026).
  assert.match(help,/What extras can I add\?<\/summary><p>[^<]*Voice &amp; AI, Recipes, Intake, Bulk, TableTurn/);
- assert.match(help,/Pro tools \(Voice &amp; AI, Recipes, Intake, Bulk, TableTurn/);
- // Photo/Swiggy menu import is Pro voiceAi, not a yearly paid Marketing add-on.
+ assert.match(help,/Essentials tools \(Voice &amp; AI, Recipes, Intake, Bulk, TableTurn/);
+ // Photo/Swiggy menu import is Essentials voiceAi, not a yearly paid Marketing add-on.
  {
-  const mktBlocks = [...features.matchAll(/eyebrow">Marketing · paid extras[\s\S]*?<\/ul>/g)].map(m => m[0]);
-  assert.equal(mktBlocks.length, 2, 'Marketing · paid extras IN and MY blocks');
+  const mktBlocks = [...features.matchAll(/eyebrow">Marketing · Pro or paid extras[\s\S]*?<\/ul>/g)].map(m => m[0]);
+  assert.equal(mktBlocks.length, 2, 'Marketing · Pro or paid extras IN and MY blocks');
   for (const mkt of mktBlocks) {
     assert.doesNotMatch(mkt, /Import menu items from a photo|Swiggy\/Zomato screenshot|Grab\/foodpanda screenshot/);
-    assert.match(mkt, /<b>Ads<\/b> yearly add-on/);
+    assert.match(mkt, /<b>Ads<\/b> and the other add-ons stay yearly extras/);
   }
   // This answer moved with the long FAQ to the guide (Dec 2026).
   assert.match(help, /Paid extras — loyalty, campaigns, Ads, delivery pack/);
   assert.match(help, /Paid extras \(loyalty, campaigns, Ads, delivery pack/);
-  assert.match(read('src/index.html'), /Cafe ads need the yearly Ads add-on/);
+  assert.match(read('src/index.html'), /Cafe ads need Pro, or the yearly Ads add-on/);
   assert.doesNotMatch(read('src/index.html'), /Ads on the left if the owner turns them on in House/);
-  const voiceIn = features.match(/<div class="feature" data-s="devices" data-for-country="IN"><div><div class="eyebrow">Voice &amp; AI ordering · Pro[\s\S]*?<\/ul>/);
-  const voiceMy = features.match(/<div class="feature" data-s="devices" data-for-country="MY"><div><div class="eyebrow">Voice &amp; AI ordering · Pro[\s\S]*?<\/ul>/);
-  assert.ok(voiceIn, 'Voice & AI ordering · Pro IN block');
-  assert.ok(voiceMy, 'Voice & AI ordering · Pro MY block');
+  const voiceIn = features.match(/<div class="feature" data-s="devices" data-for-country="IN"><div><div class="eyebrow">Voice &amp; AI ordering · Essentials[\s\S]*?<\/ul>/);
+  const voiceMy = features.match(/<div class="feature" data-s="devices" data-for-country="MY"><div><div class="eyebrow">Voice &amp; AI ordering · Essentials[\s\S]*?<\/ul>/);
+  assert.ok(voiceIn, 'Voice & AI ordering · Essentials IN block');
+  assert.ok(voiceMy, 'Voice & AI ordering · Essentials MY block');
   assert.match(voiceIn[0], /Import menu items from a photo or a Swiggy\/Zomato screenshot/);
   assert.match(voiceMy[0], /Import menu items from a photo or a Grab\/foodpanda screenshot/);
   assert.match(voiceIn[0], /not a paid extra/);
   assert.match(voiceMy[0], /not a paid extra/);
  }
- assert.match(features,/eyebrow">Recipes · Pro</);
- assert.match(features,/eyebrow">Bulk · Pro</);
- assert.match(features,/eyebrow">Intake · Pro</);
- assert.match(features,/eyebrow">Accounts · Pro</);
- assert.match(features,/eyebrow">TableTurn · Pro</);
+ assert.match(features,/eyebrow">Recipes · Essentials</);
+ assert.match(features,/eyebrow">Bulk · Essentials</);
+ assert.match(features,/eyebrow">Intake · Essentials</);
+ assert.match(features,/eyebrow">Accounts · Essentials</);
+ assert.match(features,/eyebrow">TableTurn · Essentials</);
  assert.match(features,/It does not speak/);
  assert.match(features,/second window\. Phones and tablets cannot\./);assert.doesNotMatch(features,/customer-bill\.html/,'no file names on a marketing page');
  assert.match(help,/It does not speak/);
@@ -115,14 +115,14 @@ test('features, guide and demo use shipped tab names from the app',()=>{
  assert.match(help,/alternates pay → free one/);
  assert.doesNotMatch(features,/You get one free month when they make their first real payment<\/li><li>Already paying\? You get a one-month credit instead of extra days/);
  assert.doesNotMatch(help,/you get a free month when they first pay\./);
- assert.match(help,/Ordering from the table \(QR\) — Pro/);
- assert.match(help,/Stock, recipes \(Pro\) and wastage/);
- assert.match(help,/Intake: supplier invoices \(Pro\)/);
- assert.match(help,/Day book exports \(Pro\)/);
- assert.match(help,/Bulk and catering orders — Pro/);
- assert.match(help,/delivery pack — paid extra/);
- assert.match(features,/delivery pack — paid extra/);
- assert.match(features,/On Pro, a QR at the door/);
+ assert.match(help,/Ordering from the table \(QR\) — Essentials/);
+ assert.match(help,/Stock, recipes \(Essentials\) and wastage/);
+ assert.match(help,/Intake: supplier invoices \(Essentials\)/);
+ assert.match(help,/Day book exports \(Essentials\)/);
+ assert.match(help,/Bulk and catering orders — Essentials/);
+ assert.match(help,/Pro, or delivery pack on Starter\/Essentials/);
+ assert.match(features,/Pro, or delivery pack on Starter\/Essentials/);
+ assert.match(features,/On Essentials, a QR at the door/);
  assert.doesNotMatch(features,/Bookings and a guest waitlist QR on Starter and Pro/);
  assert.doesNotMatch(help,/Bookings and the waitlist QR are on Starter and Pro/);
  assert.doesNotMatch(read('README.md'),/Starter adds bulk/);
@@ -155,6 +155,7 @@ test('features, guide and demo use shipped tab names from the app',()=>{
  assert.match(help,/Subscribe monthly/);
  assert.match(help,/Subscribe yearly/);
  assert.match(help,/Request Starter invoice/);
+ assert.match(help,/Request Essentials invoice/);
  assert.match(help,/Request Pro invoice/);
  assert.match(help,/not labelled Current plan/);
  assert.match(help,/>Refund</);

@@ -10,7 +10,7 @@ test('the page offers an online demo and a cafe visit, with the steps, facts and
   const p = read('src/book-demo.html');
   assert.match(p, /<ol class="book-steps" aria-label="What happens next">/);
   for (const step of ['Book', 'Demo', 'Set up', 'Go live']) assert.match(p, new RegExp(`<li><b>${step}</b>`));
-  assert.match(p, /30 days of Pro free from your first real bill/);
+  assert.match(p, /30-day Pro trial from your first real bill/);
   assert.match(p, /<b>\{\{priceStarterMy\}\}<\/b><span>a month, Starter/);
   assert.match(p, /<label for="book-kind-online" id="book-online">Online · 15 min<\/label>/);
   assert.match(p, /<label for="book-kind-visit" id="book-visit" data-for-country="MY">At your cafe · 30 min<\/label>/);

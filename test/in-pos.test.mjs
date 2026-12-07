@@ -17,6 +17,7 @@ test("India Ads LP source locks IN country and uses India WhatsApp", () => {
   assert.match(h, /Ring up a bill/);
   assert.match(h, /Tap to bill/);
   assert.match(h, /\{\{priceStarterIn\}\}/);
+  assert.match(h, /\{\{priceEssentialsIn\}\}/);
   assert.match(h, /\{\{priceProIn\}\}/);
   assert.match(h, /wa\.me\/\{\{waNumberIN\}\}/);
   assert.match(h, /lp-bill-in\.mjs/);
@@ -47,15 +48,24 @@ test("India Ads LP FAQ stays honest on GSTIN and company status", () => {
   assert.doesNotMatch(h, /LHDN|fully incorporated/i);
 });
 
+test("India Ads LP trial copy matches the app: practice bills do not start the trial", () => {
+  const h = read("src/in-pos.html");
+  assert.equal((h.match(/Practice bills do not start the trial\./g) || []).length, 2, "Free card and trial FAQ");
+  assert.doesNotMatch(h, /trial window open/);
+  assert.equal(read("src/my-pos.html").match(/Practice bills do not start the trial\./g).length, 2, "same wording as /my/pos/");
+});
+
 test("build registers /in/pos/ with India list prices from site.config", () => {
   const b = read("build.mjs");
   assert.match(b, /in-pos\.html/);
   assert.match(b, /\/in\/pos\//);
   assert.match(b, /priceStarterIn/);
+  assert.match(b, /priceEssentialsIn/);
   assert.match(b, /priceProIn/);
   const cfg = JSON.parse(read("site.config.json"));
-  assert.equal(cfg.pricing.IN.monthly.starter, 987);
-  assert.equal(cfg.pricing.IN.monthly.pro, 1987);
+  assert.equal(cfg.pricing.IN.monthly.starter, 699);
+  assert.equal(cfg.pricing.IN.monthly.essentials, 1699);
+  assert.equal(cfg.pricing.IN.monthly.pro, 2699);
 });
 
 test("built /in/pos/ page, sitemap and assets stay consistent", () => {
@@ -65,8 +75,9 @@ test("built /in/pos/ page, sitemap and assets stay consistent", () => {
   const sitemap = read("dist/sitemap.xml");
   assert.match(page, /Cafe POS India \| Ring up a bill/);
   assert.match(page, /canonical" href="https:\/\/www\.ordenz\.com\/in\/pos\/"/);
-  assert.match(page, /₹987/);
-  assert.match(page, /₹1987/);
+  assert.match(page, /₹699/);
+  assert.match(page, /₹1699/);
+  assert.match(page, /₹2699/);
   assert.match(page, /FAQPage/);
   assert.match(page, /Filter Coffee/);
   assert.match(sitemap, /https:\/\/www\.ordenz\.com\/in\/pos\//);

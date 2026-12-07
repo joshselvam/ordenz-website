@@ -19,8 +19,9 @@ test("MY ads LP is ring-up-a-bill with honest claims and config prices only", ()
   assert.match(h, /lp-hero-pill[\s\S]{0,80}<h1>/);
   assert.doesNotMatch(h, /Cafe POS · Built for Malaysia/);
   assert.match(h, /\{\{priceStarterMy\}\}/);
+  assert.match(h, /\{\{priceEssentialsMy\}\}/);
   assert.match(h, /\{\{priceProMy\}\}/);
-  assert.doesNotMatch(h, /RM97|RM197/);
+  assert.doesNotMatch(h, /RM97|RM197|RM367/);
   assert.match(h, /class="lp-trust"/);
   assert.match(h, /class="lp-trust-list"/);
   assert.doesNotMatch(h, /lp-dark-strip|lp-dark-list/);
@@ -143,10 +144,12 @@ test("build registers /my/pos/ ring-up meta and list prices from site.config", (
   assert.match(b, /my\/pos\/index\.html/);
   assert.match(b, /Ring up a bill/);
   assert.match(b, /priceStarterMy/);
+  assert.match(b, /priceEssentialsMy/);
   assert.match(b, /priceProMy/);
   assert.match(b, /adsTagId/);
   assert.equal(cfg.pricing.MY.monthly.starter, 97);
-  assert.equal(cfg.pricing.MY.monthly.pro, 197);
+  assert.equal(cfg.pricing.MY.monthly.essentials, 197);
+  assert.equal(cfg.pricing.MY.monthly.pro, 367);
   assert.equal(cfg.adsTagId, "");
 });
 
@@ -159,6 +162,7 @@ test("built /my/pos/ page, sitemap, robots, security headers and assets stay con
   assert.match(page, /Ring up a bill/);
   assert.match(page, /RM97/);
   assert.match(page, /RM197/);
+  assert.match(page, /RM367/);
   assert.match(page, /id="lpBill"/);
   assert.match(page, /id="faq"/);
   assert.match(page, /FAQPage|Question/);

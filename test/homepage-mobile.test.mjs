@@ -120,7 +120,7 @@ test("homepage hero copy stays short and still names OrdenZ", () => {
   assert.match(home, /Great days\./);
   assert.match(home, /OrdenZ runs your counter, kitchen screen, guest kiosk and token TV/);
   assert.match(home, /budget Android tablets/);
-  assert.match(home, /Set up free\. 30 days of Pro from the first real bill, or from day 15\. Then Free \(1 paired device, 50 orders\/day\), unless you pick Starter or Pro\./);
+  assert.match(home, /Set up free\. 30-day Pro trial from the first real bill, or from day 15\. Then Free \(1 paired device, 50 orders\/day\), unless you pick Starter, Essentials or Pro\./);
   assert.doesNotMatch(home, /From the first coffee at 7 am/);
   assert.doesNotMatch(home, /self-order kiosk · kitchen screen/);
   assert.match(home, /A second tablet signed in as Guest/);

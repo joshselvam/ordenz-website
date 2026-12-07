@@ -19,7 +19,7 @@ The offline sample (`/demo/preview/`) is `src/demo/index.html`, a limited standa
 | Page | Source | What it shows |
 |---|---|---|
 | Home | `src/index.html` | OrdenZ and its products |
-| OrdenZ | `src/features.html` | Features (kiosk in eight languages, voice, UPI, kitchen, printing, offline, stock, owner dashboard, team roles, marketing; Pro: recipes, Intake, bulk & catering, TableTurn, day book), plans, FAQ, contact |
+| OrdenZ | `src/features.html` | Features (kiosk in eight languages, voice, UPI, kitchen, printing, offline, stock, owner dashboard, team roles, marketing; Essentials: recipes, Intake, bulk & catering, TableTurn, day book; Pro adds loyalty, campaigns, delivery, linked outlets, ads and food court), plans, FAQ, contact |
 | Malaysia Ads LP | `src/my-pos.html` | `/my/pos/` — Ring up a bill / Tap to bill for Google Ads (MY) |
 | India Ads LP | `src/in-pos.html` | `/in/pos/` — Ring up a bill / Tap to bill for Google Ads (IN) |
 | Live demo | `src/demo.html` | Opens the live demo server as any role (or the browser preview until `demoUrl` is set) |
@@ -28,7 +28,7 @@ The offline sample (`/demo/preview/`) is `src/demo/index.html`, a limited standa
 | Privacy | `src/privacy.html` | What the app handles, including item photos and bulk-order customer details. Update the "Last updated" date when it changes |
 | Delete account | `src/delete-account.html` | The Play Store account-deletion page |
 
-Keep the OrdenZ page in step with the app: the trial is 30 days of Pro from the first real bill, or starts after the 15-day setup window; Starter is slim counter ops (UPI/offline, stock, up to 5 devices); Pro adds recipes, Intake, bulk & catering, TableTurn/table QR, day book/Tally, voice/AI, unlimited devices and managing the cafe from any browser. Country prices come from `pricing.IN` and `pricing.MY` in `site.config.json`. India values match the app; Malaysia list prices are confirmed and settled by invoice.
+Keep the OrdenZ page in step with the app: the trial is a 30-day Pro trial from the first real bill, or starts after the 15-day setup window; Starter is slim counter ops (UPI/offline, stock, up to 5 devices, owner from any browser); Essentials adds recipes, Intake, bulk & catering, TableTurn/table QR, day book/Tally, voice/AI and unlimited devices; Pro includes those plus loyalty, campaigns, delivery, outlets, ads and food court by default (usage still metered). Country prices come from `pricing.IN` and `pricing.MY` in `site.config.json` and must match `GET /api/plans/public`.
 
 Images in `src/assets/img/` include real app screenshots, `botanical-cafe.webp` for local hero-layout previews only (not under the live home slideshow), and `cafe-storefront.webp`, a 244×194 storefront crop that sits beside the home headline on phone and desktop. The live Guest ads panel and Showcase slide use Option B (`src/assets/img/showcase/option-b-drink.jpg`, Cafe latte) in layout L1 (ads beside the bill). Picture options A–F live in `src/assets/img/showcase/`. Layouts L1–L3 and those pictures are a local-only preview in `src/ads-layouts.html` (noindex, not in the header, not built into `dist` — same as `src/hero-layouts.html`). The live home page stays on L1 + B until you pick.
 
@@ -105,9 +105,9 @@ Product FAQs explain migration limits, configured services, third-party costs, h
 
 Built since: table QR ordering, guest waitlist QR with wait minutes, split and multiple-payment bills, day-end cash closing, delivery-app orders with payouts and signed webhook intake, purchase day book and GST/SST working sheets, Tally import (not a live push), linked outlets with date range, copy menu and stock transfers (cap 50), Malaysian e-invoice ZIP submitted via the cafe's provider (OrdenZ does not log in to MyInvois), PIN clock-in with hours and EPF/SOCSO or PF/ESI working sheets (not government filing), Fiuu DuitNow QR, pickup slots, and cafe-owner referrals (30 extra Pro days for the new cafe; one free month when they first pay, added now or banked — up to 6 unused credits, 12-month expiry, then pay and free months alternate).
 
-## Regional price update — 28 October 2026
+## Regional prices — 7 December 2026 (Free / Starter / Essentials / Pro)
 
-India Starter: ₹987 monthly / ₹9,870 yearly; Pro: ₹1,987 monthly / ₹19,870 yearly. Malaysia Starter: RM97 monthly / RM970 yearly; Pro: RM197 monthly / RM1,970 yearly. Annual prices equal ten monthly payments. The app's regional defaults match this configuration. Approved public catalog versions override website defaults; client-specific bundles and existing agreements are excluded from the public feed. India provider plan amounts must match before checkout; Malaysia remains invoiced. Deployment is required for these source changes to appear online.
+Malaysia Starter: RM97 monthly / RM970 yearly; Essentials: RM197 monthly / RM1,970 yearly; Pro: RM367 monthly / RM3,670 yearly. India Starter: ₹699 monthly / ₹6,990 yearly; Essentials: ₹1,699 monthly / ₹16,990 yearly; Pro: ₹2,699 monthly / ₹26,990 yearly. Free is ₹0 / RM0. Annual prices equal ten monthly payments. The app's regional defaults match this configuration. Approved public catalog versions override website defaults; client-specific bundles and existing agreements are excluded from the public feed. India provider plan amounts must match before checkout; Malaysia remains invoiced. Deployment is required for these source changes to appear online.
 
 ## Responsive verification — 30 October 2026
 
@@ -117,7 +117,7 @@ Build with `node build.mjs`, then run `node server/scripts/website-layout-qa.mjs
 
 ## Security and content alignment — 2 November 2026
 
-The demo page now distinguishes the limited browser preview from a configured full live demo. The preview retains the site CSP, with hashes normalised to browser line endings. Printing, slim Starter vs Pro (bulk & catering on Pro), staff PIN/clock-in, optional support-AI disclosure and annual-price wording match the current app contracts. Run `node build.mjs` before `node --test test/*.test.mjs`; the app checkout also provides `node server/scripts/content-security-qa.mjs` for regional price, bundled privacy and CSP browser checks. No deployment is performed by these checks.
+The demo page now distinguishes the limited browser preview from a configured full live demo. The preview retains the site CSP, with hashes normalised to browser line endings. Printing, slim Starter vs Essentials (bulk & catering on Essentials) vs Pro, staff PIN/clock-in, optional support-AI disclosure and annual-price wording match the current app contracts. Run `node build.mjs` before `node --test test/*.test.mjs`; the app checkout also provides `node server/scripts/content-security-qa.mjs` for regional price, bundled privacy and CSP browser checks. No deployment is performed by these checks.
 
 ## IA / Playwright QA notes — 3 November 2026
 
