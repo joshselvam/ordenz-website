@@ -11,7 +11,7 @@ test('home and features both include the spotlight partial',()=>{
 
 test('each spotlight tile names an app screen and links to a real features section',()=>{
   const features=read('src/features.html');
-  for(const tag of ['Kitchen','Token screen','Showcase','Guest','Owner · cafe at a glance','Accounting export · Pro','Crew desk','Well connected'])assert.match(spot,new RegExp(`spot-tag">${tag}`),tag);
+  for(const tag of ['Kitchen','Token screen','Showcase','Guest','Owner · cafe at a glance','Accounting export · Essentials','Crew desk','Well connected'])assert.match(spot,new RegExp(`spot-tag">${tag}`),tag);
   const anchors=[...spot.matchAll(/href="\/features\/#([\w-]+)"/g)].map(m=>m[1]);
   assert.equal(anchors.length,8);
   for(const a of anchors)assert.match(features,new RegExp(`id="${a}"`),a);
@@ -26,7 +26,7 @@ test('every spotlight screenshot exists and stays small',()=>{
 test('spotlight lines stay short and keep the plan truths',()=>{
   for(const [,p] of spot.matchAll(/<p[^>]*>([^<]+)<\/p>/g))assert.ok(p.split(/\s+/).length<=16,`too long: ${p}`);
   for(const [,h] of spot.matchAll(/<h3[^>]*>([^<]+)<\/h3>/g))assert.ok(h.split(/\s+/).length<=7,`too long: ${h}`);
-  assert.match(spot,/Specials need the yearly Ads add-on/);
+  assert.match(spot,/Specials need Pro, or the yearly Ads add-on/);
   assert.match(spot,/It does not speak/);
   assert.match(spot,/Always chimes\. Reads numbers aloud only if you turn on Speak the token/);
   assert.match(spot,/A working sheet, not a filing/);
@@ -50,7 +50,7 @@ test('Malaysia visitors see Malaysia screens, and Recipes shows recipes',()=>{
   const acc=spot.split('href="/features/#accounts"')[1].split('</a>')[0];
   assert.match(acc,/data-for-country="MY" src="\/assets\/img\/accounting-export-my\.webp"/);
   assert.doesNotMatch(acc,/myinvois/i);
-  assert.match(f,/Recipes · Pro[\s\S]*?recipes\.webp/);
-  assert.match(f,/Recipes · Pro[\s\S]*?recipes-my\.webp/);
-  for(const b of f.split('class="feature"').filter(x=>x.includes('Recipes · Pro')))assert.doesNotMatch(b.split('</div></div>')[0]+b.split('</div></div>')[1],/guest-/);
+  assert.match(f,/Recipes · Essentials[\s\S]*?recipes\.webp/);
+  assert.match(f,/Recipes · Essentials[\s\S]*?recipes-my\.webp/);
+  for(const b of f.split('class="feature"').filter(x=>x.includes('Recipes · Essentials')))assert.doesNotMatch(b.split('</div></div>')[0]+b.split('</div></div>')[1],/guest-/);
 });

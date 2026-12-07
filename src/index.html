@@ -131,7 +131,7 @@
         <a class="btn btn-ghost" href="/demo/">{{#if demoUrl}}Try the live demo{{/if}}{{#unless demoUrl}}Try the demo{{/unless}}</a>
         {{#if playUrl}}<a class="btn btn-ghost" href="{{playUrl}}" rel="noopener">Get it on Google Play</a>{{/if}}
       </div>
-      <p class="hero-footnote">Set up free. 30 days of Pro from the first real bill, or from day 15. Then Free (1 paired device, 50 orders/day), unless you pick Starter or Pro.</p>
+      <p class="hero-footnote">Set up free. 30-day Pro trial from the first real bill, or from day 15. Then Free (1 paired device, 50 orders/day), unless you pick Starter, Essentials or Pro.</p>
     </div>
     <aside class="hero-reports" aria-label="Real-time reports preview">
       <p class="hero-reports-kicker">Real-time reports</p>
@@ -187,7 +187,7 @@
             <img class="live-shot" data-for-country="IN" src="/assets/img/guest.webp" width="1440" height="810" alt="Guest tablet with Filter coffee Friday ad and the open bill total" loading="lazy">
             <img class="live-shot" data-for-country="MY" src="/assets/img/guest-my.webp" width="1440" height="810" alt="Guest tablet with Showcase and the open bill: cafe drinks and food, service and tax, total" loading="lazy">
           </div>
-          <p class="scene-cap">A second tablet signed in as Guest — not an overlay on the till. The bill in one language. It does not speak. Cafe ads need the yearly Ads add-on (Plan → Add yearly); then House can turn Feature ads on Guest.</p>
+          <p class="scene-cap">A second tablet signed in as Guest — not an overlay on the till. The bill in one language. It does not speak. Cafe ads need Pro, or the yearly Ads add-on on Starter/Essentials; then House can turn Feature ads on Guest.</p>
         </div>
         <div class="show-slide" id="show-showcase" hidden aria-label="Showcase, 3 of 4">
           <div class="scene" data-s="market">
@@ -299,7 +299,7 @@
     <article class="home-why-card">
       <img data-for-country="MY" src="/assets/img/offline-my.webp" width="2880" height="1620" alt="Counter showing Offline, keep billing" loading="lazy">
       <img data-for-country="IN" src="/assets/img/offline.webp" width="1440" height="810" alt="Counter showing Offline, keep billing" loading="lazy">
-      <h3>Internet down at lunch?</h3><p>On Starter and Pro the counter keeps billing offline. Bills sync when you are back online.</p>
+      <h3>Internet down at lunch?</h3><p>On Starter, Essentials and Pro the counter keeps billing offline. Bills sync when you are back online.</p>
     </article>
   </div>
 </div></section>
@@ -363,11 +363,12 @@
 
 
 <section class="home-price" id="plans"><div class="wrap">
-  <div class="center"><div class="eyebrow">Pricing</div><h2>Prices on the website. No contract.</h2><p class="lead">Set up free, then 30 days of Pro from your first real bill.</p></div>
+  <div class="center"><div class="eyebrow">Pricing</div><h2>Prices on the website. No contract.</h2><p class="lead">Set up free, then a 30-day Pro trial from your first real bill.</p></div>
   <div class="home-price-grid">
     <a class="home-plan" href="/pricing/"><h3>Free</h3><p class="home-plan-price"><b data-for-country="MY">RM0</b><b data-for-country="IN">₹0</b></p><p>One paired device, 50 orders a day.</p></a>
     <a class="home-plan" href="/pricing/"><h3>Starter</h3><p class="home-plan-price"><b data-for-country="MY">{{priceStarterMy}}</b><b data-for-country="IN">{{priceStarterIn}}</b><span>/ month</span></p><p>Up to 5 devices, unlimited orders, offline billing.</p></a>
-    <a class="home-plan home-plan--best" href="/pricing/"><span class="plan-flag">Recommended</span><h3>Pro</h3><p class="home-plan-price"><b data-for-country="MY">{{priceProMy}}</b><b data-for-country="IN">{{priceProIn}}</b><span>/ month</span></p><p>Unlimited devices, tables, recipes, catering and pickup slots.</p></a>
+    <a class="home-plan" href="/pricing/"><h3>Essentials</h3><p class="home-plan-price"><b data-for-country="MY">{{priceEssentialsMy}}</b><b data-for-country="IN">{{priceEssentialsIn}}</b><span>/ month</span></p><p>Unlimited devices, tables, recipes, catering and pickup.</p></a>
+    <a class="home-plan home-plan--best" href="/pricing/"><span class="plan-flag">Recommended</span><h3>Pro</h3><p class="home-plan-price"><b data-for-country="MY">{{priceProMy}}</b><b data-for-country="IN">{{priceProIn}}</b><span>/ month</span></p><p>Essentials plus loyalty, campaigns, delivery, outlets, ads and food court included.</p></a>
   </div>
   <div class="actions" style="justify-content:center"><a class="btn btn-soft" href="/pricing/">Compare plans</a></div>
 </div></section>
@@ -378,7 +379,7 @@
     <li><b>Book</b><span>Pick a free 15-minute demo</span></li>
     <li><b>Demo</b><span>See it with your own menu</span></li>
     <li><b>Set up</b><span>We import your menu with you</span></li>
-    <li><b>Go live</b><span>30 days of Pro free from your first real bill</span></li>
+    <li><b>Go live</b><span>30-day Pro trial from your first real bill</span></li>
   </ol>
   {{#if demoVideoId}}<figure class="book-video home-video" data-for-country="MY"><iframe src="https://www.youtube-nocookie.com/embed/{{demoVideoId}}?rel=0&amp;modestbranding=1" title="OrdenZ in a cafe, 90 seconds" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>One lunch rush on OrdenZ, 90 seconds, with Bahasa Melayu subtitles.</figcaption></figure>{{/if}}
   <div class="actions" style="justify-content:center"><a class="btn btn-cta" href="/book-demo/">Book a free demo</a></div>
@@ -403,9 +404,9 @@
     <div class="card" data-s="market"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h10M4 19h7"/><path d="M17 15l3 3-3 3"/></svg></div>
       <h3>Your customers' language</h3><p data-for-country="IN">English, Tamil, Hindi, Malayalam, Telugu and Kannada. One tap to switch.</p><p data-for-country="MY">English, Malay, Chinese, Tamil and Hindi. One tap to switch.</p></div>
     <div class="card" data-s="account"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
-      <h3>Fair, simple pricing</h3><p>Free: one device, 50 orders a day. Starter and Pro when you grow. No card to start.</p></div>
+      <h3>Fair, simple pricing</h3><p>Free: one device, 50 orders a day. Starter, Essentials and Pro when you grow. No card to start.</p></div>
     <div class="card" data-s="floor"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l3-8 4 16 3-8h7"/></svg></div>
-      <h3>Offline billing on Starter and Pro</h3><p data-for-country="IN">Wi-Fi down? Keep billing. Bills sync when you are back online, and receipts still print. UPI and table QR need internet.</p><p data-for-country="MY">Wi-Fi down? Keep billing. Bills sync when you are back online, and receipts still print. DuitNow and table QR need internet.</p></div>
+      <h3>Offline billing on Starter and up</h3><p data-for-country="IN">Wi-Fi down? Keep billing. Bills sync when you are back online, and receipts still print. UPI and table QR need internet.</p><p data-for-country="MY">Wi-Fi down? Keep billing. Bills sync when you are back online, and receipts still print. DuitNow and table QR need internet.</p></div>
     <div class="card" data-s="sales"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
       <h3>Your data stays yours</h3><p>No selling data. No customer sign-up. Download or delete it all, any time.</p></div>
     <div class="card" data-s="kitchen"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>

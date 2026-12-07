@@ -39,16 +39,18 @@ for (const k of ["bookOnlineUrl", "bookVisitUrl"]) if (cfg[k] && new URL(cfg[k])
 for (const k of ["demoVideoId", "tourVideoId"]) if (cfg[k] && !/^[A-Za-z0-9_-]{11}$/.test(cfg[k])) throw new Error(`${k} must be an 11-character YouTube ID`);
 // Ads LP price labels (list prices from site.config — do not invent amounts)
 const myMonthly = cfg.pricing?.MY?.monthly || {};
-if (!Number.isSafeInteger(myMonthly.starter) || !Number.isSafeInteger(myMonthly.pro)) {
-  throw new Error("Malaysia Starter and Pro monthly list prices must be set in site.config.json");
+if (!Number.isSafeInteger(myMonthly.starter) || !Number.isSafeInteger(myMonthly.essentials) || !Number.isSafeInteger(myMonthly.pro)) {
+  throw new Error("Malaysia Starter, Essentials and Pro monthly list prices must be set in site.config.json");
 }
 cfg.priceStarterMy = `RM${myMonthly.starter}`;
+cfg.priceEssentialsMy = `RM${myMonthly.essentials}`;
 cfg.priceProMy = `RM${myMonthly.pro}`;
 const inMonthly = cfg.pricing?.IN?.monthly || {};
-if (!Number.isSafeInteger(inMonthly.starter) || !Number.isSafeInteger(inMonthly.pro)) {
-  throw new Error("India Starter and Pro monthly list prices must be set in site.config.json");
+if (!Number.isSafeInteger(inMonthly.starter) || !Number.isSafeInteger(inMonthly.essentials) || !Number.isSafeInteger(inMonthly.pro)) {
+  throw new Error("India Starter, Essentials and Pro monthly list prices must be set in site.config.json");
 }
 cfg.priceStarterIn = `₹${inMonthly.starter}`;
+cfg.priceEssentialsIn = `₹${inMonthly.essentials}`;
 cfg.priceProIn = `₹${inMonthly.pro}`;
 // Optional Google Ads conversion tag for /my/pos/ and /in/pos/ — leave empty until real IDs are set.
 cfg.adsTagId = String(cfg.adsTagId || "").trim();
@@ -122,7 +124,7 @@ const pages = [
   { file: "in-pos.html", out: "in/pos/index.html", path: "/in/pos/", title: "Cafe POS India | Ring up a bill | OrdenZ", desc: `Ring up a sample bill on OrdenZ: India cafe POS from ${cfg.priceStarterIn} / month, 30-day Pro trial, offline counter, self-order, and UPI when a payment gateway is connected.` },
   { file: "terms.html", out: "terms/index.html", path: "/terms/", title: "Terms of service | OrdenZ", desc: "The agreement between your cafe and OrdenZ: plans, payments, your data and your responsibilities." },
   { file: "book-demo.html", out: "book-demo/index.html", path: "/book-demo/", title: "Book a free cafe POS demo | OrdenZ", desc: "Book a free OrdenZ demo: a 15-minute online call, or a visit at your cafe in the Klang Valley." },
-  { file: "pricing.html", out: "pricing/index.html", path: "/pricing/", title: "Cafe POS pricing, Malaysia and India | OrdenZ", desc: `OrdenZ plans: Free, Starter ${cfg.priceStarterMy} and Pro ${cfg.priceProMy} a month in Malaysia. No contract, 30 days of Pro free from your first real bill.` },
+  { file: "pricing.html", out: "pricing/index.html", path: "/pricing/", title: "Cafe POS pricing, Malaysia and India | OrdenZ", desc: `OrdenZ plans: Free, Starter ${cfg.priceStarterMy}, Essentials ${cfg.priceEssentialsMy} and Pro ${cfg.priceProMy} a month in Malaysia. No contract, 30-day Pro trial from your first real bill.` },
   { file: "support.html", out: "support/index.html", path: "/support/", title: "Help and support | OrdenZ", desc: "How to reach the OrdenZ team: the Feedback button in the app, email, reply times and what to do if the internet is down." },
   { file: "privacy.html", out: "privacy/index.html", path: "/privacy/", title: "Privacy policy | OrdenZ", desc: "What OrdenZ handles, why, and who sees it." },
   { file: "delete-account.html", out: "delete-account/index.html", path: "/delete-account/", title: "Delete your account | OrdenZ", desc: "How to delete your OrdenZ cafe account and data." },

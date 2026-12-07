@@ -23,13 +23,15 @@
       "status": "Current app list prices",
       "monthly": {
         "free": 0,
-        "starter": 987,
-        "pro": 1987
+        "starter": 699,
+        "essentials": 1699,
+        "pro": 2699
       },
       "annual": {
         "free": 0,
-        "starter": 9870,
-        "pro": 19870
+        "starter": 6990,
+        "essentials": 16990,
+        "pro": 26990
       }
     },
     "MY": {
@@ -40,12 +42,14 @@
       "monthly": {
         "free": 0,
         "starter": 97,
-        "pro": 197
+        "essentials": 197,
+        "pro": 367
       },
       "annual": {
         "free": 0,
         "starter": 970,
-        "pro": 1970
+        "essentials": 1970,
+        "pro": 3670
       }
     }
   },

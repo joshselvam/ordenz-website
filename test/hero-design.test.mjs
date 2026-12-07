@@ -23,7 +23,7 @@ test("hero design preview uses its own layout and stays off the live home page",
   assert.match(page, /id="show-token"/);
   assert.match(page, /class="hd-dot"/);
   assert.match(page, /id="sceneCap"/);
-  assert.match(page, /unless you pick Starter or Pro/);
+  assert.match(page, /unless you pick Starter, Essentials or Pro/);
   assert.match(js, /closest\("\.hd-stage"\)/);
   assert.match(js, /querySelectorAll\("\.hd-dot"\)/);
   assert.match(css, /\.hd-slide\[hidden\]/);

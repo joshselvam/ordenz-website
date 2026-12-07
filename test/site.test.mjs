@@ -113,7 +113,7 @@ test('the home hero slideshow has four scenes and the video tag does not autopla
   assert.match(h,/not an overlay on the till/);
   assert.match(h,/It does not speak/);
   assert.match(h,/one language/);
-  assert.match(h,/Cafe ads need the yearly Ads add-on \(Plan → Add yearly\)/);
+  assert.match(h,/Cafe ads need Pro, or the yearly Ads add-on on Starter\/Essentials/);
   assert.match(h,/House can turn Feature ads on Guest/);
   assert.match(h,/id="show-guest"[\s\S]*data-for-country="IN" src="\/assets\/img\/guest\.webp"/);
   assert.match(h,/id="show-guest"[\s\S]*data-for-country="MY" src="\/assets\/img\/guest-my\.webp"/);

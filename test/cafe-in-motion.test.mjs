@@ -24,9 +24,9 @@ test("Cafe in motion picker is local noindex with five front-page variants", () 
   assert.match(page, /data-for-country="MY" src="\/assets\/img\/guest-my\.webp"/);
   assert.match(page, /showcase-my\.webp/);
   assert.match(page, /token-screen-my\.webp/);
-  assert.match(page, /Add-ons are yearly/);
-  assert.match(page, /30 days of Pro/);
-  assert.match(page, /Starter or Pro/);
+  assert.match(page, /former yearly add-ons are included/);
+  assert.match(page, /30-day Pro trial/);
+  assert.match(page, /Starter, Essentials or Pro/);
   assert.match(js, /Shift reel/);
   assert.match(js, /history\.pushState|history\[/);
   assert.match(page, /class="cim-token-hero" aria-hidden="true"/);
@@ -51,7 +51,8 @@ test("Live home ships Shift reel Cafe in motion with muted autoplay and short ch
   assert.match(home, /class="cim-chapter"/);
   // The old 'Same app' block repeated the plans teaser; the teaser now carries the Starter/Pro split.
   assert.match(home, /Up to 5 devices, unlimited orders, offline billing\./);
-  assert.match(home, /Unlimited devices, tables, recipes, catering and pickup slots\./);
+  assert.match(home, /Unlimited devices, tables, recipes, catering and pickup\./);
+  assert.match(home, /Essentials plus loyalty, campaigns, delivery, outlets, ads and food court included\./);
   assert.doesNotMatch(home, /id="products"|Slim Starter/);
   assert.doesNotMatch(home, /Just click to start|Start the preview|id="showStart"|id="showRestart"/);
   assert.match(home, /Book a free demo/);

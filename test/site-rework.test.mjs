@@ -27,10 +27,11 @@ test('home: price line, why cafes switch, plans teaser and how it works, all end
   assert.match(home, /From <b>\{\{priceStarterIn\}\}<\/b> a month/);
   for (const h of ['Queue at the counter?', 'Shouting orders to the kitchen?', 'Drawer never matches?', 'Internet down at lunch?']) assert.ok(home.includes(`<h3>${h}</h3>`), h);
   assert.match(home, /Cash is rounded to 5 sen/);
-  assert.match(home, /On Starter and Pro the counter keeps billing offline/);
+  assert.match(home, /On Starter, Essentials and Pro the counter keeps billing offline/);
   assert.match(home, /<b data-for-country="MY">\{\{priceProMy\}\}<\/b>/);
+  assert.match(home, /\{\{priceEssentialsMy\}\}/);
   assert.match(home, /href="\/pricing\/">Compare plans/);
-  assert.match(home, /<li><b>Go live<\/b><span>30 days of Pro free from your first real bill<\/span><\/li>/);
+  assert.match(home, /<li><b>Go live<\/b><span>30-day Pro trial from your first real bill<\/span><\/li>/);
   assert.match(home, /\{\{#if demoVideoId\}\}<figure class="book-video home-video" data-for-country="MY">/);
   // Real screenshots only, from the site's own image folder.
   for (const src of home.matchAll(/class="home-why-card">[\s\S]*?<\/article>/g)) assert.match(src[0], /src="\/assets\/img\/[a-z0-9-]+\.webp"/);
@@ -45,7 +46,7 @@ test('pricing page: plans from config, honest about what is not included, cancel
   assert.match(p, /Hardware: tablets, printers and screens are quoted separately/);
   assert.match(p, /fees are charged by your payment provider/);
   assert.match(p, /plan stays on until the end of the period you paid for and then does not renew/);
-  assert.match(p, /If you pick neither, your cafe moves to Free: one paired device and 50 orders a day/);
+  assert.match(p, /If you pick none, your cafe moves to Free: one paired device and 50 orders a day/);
   assert.doesNotMatch(p, /SST|GST/, 'no subscription tax wording until OrdenZ is registered');
   execFileSync(process.execPath, ['build.mjs'], { cwd: root, stdio: 'ignore' });
   const html = read('dist/pricing/index.html');
