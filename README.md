@@ -19,7 +19,7 @@ The offline sample (`/demo/preview/`) is `src/demo/index.html`, a limited standa
 | Page | Source | What it shows |
 |---|---|---|
 | Home | `src/index.html` | OrdenZ and its products |
-| OrdenZ | `src/features.html` | Features (kiosk in eight languages, voice, UPI, kitchen, printing, offline, stock, owner dashboard, team roles, marketing; Essentials: recipes, Intake, bulk & catering, TableTurn, day book; Pro includes former yearly add-ons), plans, FAQ, contact |
+| OrdenZ | `src/features.html` | Features (kiosk in eight languages, voice, UPI, kitchen, printing, offline, stock, owner dashboard, team roles, marketing; Essentials: recipes, Intake, bulk & catering, TableTurn, day book; Pro adds loyalty, campaigns, delivery, linked outlets, ads and food court), plans, FAQ, contact |
 | Malaysia Ads LP | `src/my-pos.html` | `/my/pos/` — Ring up a bill / Tap to bill for Google Ads (MY) |
 | India Ads LP | `src/in-pos.html` | `/in/pos/` — Ring up a bill / Tap to bill for Google Ads (IN) |
 | Live demo | `src/demo.html` | Opens the live demo server as any role (or the browser preview until `demoUrl` is set) |
@@ -105,9 +105,9 @@ Product FAQs explain migration limits, configured services, third-party costs, h
 
 Built since: table QR ordering, guest waitlist QR with wait minutes, split and multiple-payment bills, day-end cash closing, delivery-app orders with payouts and signed webhook intake, purchase day book and GST/SST working sheets, Tally import (not a live push), linked outlets with date range, copy menu and stock transfers (cap 50), Malaysian e-invoice ZIP submitted via the cafe's provider (OrdenZ does not log in to MyInvois), PIN clock-in with hours and EPF/SOCSO or PF/ESI working sheets (not government filing), Fiuu DuitNow QR, pickup slots, and cafe-owner referrals (30 extra Pro days for the new cafe; one free month when they first pay, added now or banked — up to 6 unused credits, 12-month expiry, then pay and free months alternate).
 
-## Regional price update — 28 October 2026
+## Regional prices — 7 December 2026 (Free / Starter / Essentials / Pro)
 
-India Starter: ₹987 monthly / ₹9,870 yearly; Pro: ₹1,987 monthly / ₹19,870 yearly. Malaysia Starter: RM97 monthly / RM970 yearly; Pro: RM197 monthly / RM1,970 yearly. Annual prices equal ten monthly payments. The app's regional defaults match this configuration. Approved public catalog versions override website defaults; client-specific bundles and existing agreements are excluded from the public feed. India provider plan amounts must match before checkout; Malaysia remains invoiced. Deployment is required for these source changes to appear online.
+Malaysia Starter: RM97 monthly / RM970 yearly; Essentials: RM197 monthly / RM1,970 yearly; Pro: RM367 monthly / RM3,670 yearly. India Starter: ₹699 monthly / ₹6,990 yearly; Essentials: ₹1,699 monthly / ₹16,990 yearly; Pro: ₹2,699 monthly / ₹26,990 yearly. Free is ₹0 / RM0. Annual prices equal ten monthly payments. The app's regional defaults match this configuration. Approved public catalog versions override website defaults; client-specific bundles and existing agreements are excluded from the public feed. India provider plan amounts must match before checkout; Malaysia remains invoiced. Deployment is required for these source changes to appear online.
 
 ## Responsive verification — 30 October 2026
 

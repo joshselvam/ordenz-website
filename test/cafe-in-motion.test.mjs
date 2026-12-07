@@ -24,7 +24,8 @@ test("Cafe in motion picker is local noindex with five front-page variants", () 
   assert.match(page, /data-for-country="MY" src="\/assets\/img\/guest-my\.webp"/);
   assert.match(page, /showcase-my\.webp/);
   assert.match(page, /token-screen-my\.webp/);
-  assert.match(page, /former yearly add-ons are included/);
+  assert.match(page, /Pro includes loyalty, campaigns, delivery apps, linked outlets, ads and food court; on Starter or Essentials they stay yearly extras/);
+  assert.doesNotMatch(page, /former yearly add-ons/);
   assert.match(page, /30-day Pro trial/);
   assert.match(page, /Starter, Essentials or Pro/);
   assert.match(js, /Shift reel/);

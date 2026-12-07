@@ -21,11 +21,14 @@ if(root){
 
 // Read approved public prices only. Private client bundles and provider secrets are never exposed.
 if(root?.dataset.pricingApi){fetch(root.dataset.pricingApi,{credentials:'omit',signal:AbortSignal.timeout(5000)}).then(r=>{if(!r.ok)throw Error('Pricing unavailable');return r.json()}).then(data=>{
- for(const region of ['IN','MY']){const info=data.regions?.[region],panel=document.getElementById('pricing-'+region);if(!info||!panel)continue;
+ for(const region of ['IN','MY']){const info=data.regions?.[region],panel=document.getElementById('pricing-'+region);if(!info||!panel||info.currency!==(region==='IN'?'INR':'MYR'))continue;
+ // Same format as pricing.mjs (no ".00" on whole amounts); a non-whole amount keeps its sen/paise.
+ const money=n=>{const whole=n%100===0;return new Intl.NumberFormat(region==='MY'?'en-MY':'en-IN',{style:'currency',currency:info.currency,minimumFractionDigits:whole?0:2,maximumFractionDigits:whole?0:2}).format(n/100)};
+ const valid=n=>Number.isSafeInteger(n)&&n>=0;
  // Update list prices and plan names only. Keep the SSR feature bullets from pricing.mjs
  // (BILLING_PLANS wording). Do not rebuild the list from catalog modules — that replaced
  // "Unlimited devices" with "999 devices" and dropped Essentials / Pro marketing lines.
- let updated=0;for(const tier of ['starter','essentials','pro']){const plan=info.plans?.[tier],card=panel.querySelector('[data-plan="'+tier+'"]');if(!card)continue;if(!plan){card.querySelector('[data-price-monthly]').textContent='On request';card.querySelector('[data-price-annual]').textContent='On request';continue}if(!Number.isSafeInteger(plan.monthlyMinor)||!Number.isSafeInteger(plan.annualMinor))continue;const money=n=>new Intl.NumberFormat(region==='MY'?'en-MY':'en-IN',{style:'currency',currency:info.currency}).format(n/100);card.querySelector('h3').textContent=plan.label;card.querySelector('[data-price-monthly]').textContent=money(plan.monthlyMinor);card.querySelector('[data-price-annual]').textContent=money(plan.annualMinor);updated++}
+ let updated=0;for(const tier of ['starter','essentials','pro']){const plan=info.plans?.[tier],card=panel.querySelector('[data-plan="'+tier+'"]');if(!card)continue;if(!plan){card.querySelector('[data-price-monthly]').textContent='On request';card.querySelector('[data-price-annual]').textContent='On request';continue}if(!valid(plan.monthlyMinor)||!valid(plan.annualMinor))continue;if(typeof plan.label==='string'&&plan.label.trim())card.querySelector('h3').textContent=plan.label.trim();card.querySelector('[data-price-monthly]').textContent=money(plan.monthlyMinor);card.querySelector('[data-price-annual]').textContent=money(plan.annualMinor);updated++}
  {const status=panel.querySelector('.pricing-status');
   const refresh=updated===3?'Current list prices':updated?'Published prices shown where available; other plans need a quote.':'Contact OrdenZ for a current quote';
   if(status)status.textContent=refresh;

@@ -48,6 +48,13 @@ test("India Ads LP FAQ stays honest on GSTIN and company status", () => {
   assert.doesNotMatch(h, /LHDN|fully incorporated/i);
 });
 
+test("India Ads LP trial copy matches the app: practice bills do not start the trial", () => {
+  const h = read("src/in-pos.html");
+  assert.equal((h.match(/Practice bills do not start the trial\./g) || []).length, 2, "Free card and trial FAQ");
+  assert.doesNotMatch(h, /trial window open/);
+  assert.equal(read("src/my-pos.html").match(/Practice bills do not start the trial\./g).length, 2, "same wording as /my/pos/");
+});
+
 test("build registers /in/pos/ with India list prices from site.config", () => {
   const b = read("build.mjs");
   assert.match(b, /in-pos\.html/);
