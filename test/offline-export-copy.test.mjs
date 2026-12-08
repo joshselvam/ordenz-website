@@ -16,6 +16,7 @@ test('features and help say offline bills wait on that tablet until they sync', 
 test('privacy, home and pricing describe the export as a request, without overpromising', () => {
   const p = read('src/privacy.html');
   assert.match(p, /request an export of their cafe data from the app and download it/);
+  assert.match(p, /a bill that cannot be saved stays until someone discards it/);
   assert.match(p, /bills with their items/);
   assert.match(p, /Passwords, keys and private team notes are left out, and so are photos, shared documents and some records \(for example attendance, gift cards and purchases\)/);
   assert.doesNotMatch(p, /full export/);
