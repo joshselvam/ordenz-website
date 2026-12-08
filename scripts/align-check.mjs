@@ -1,39 +1,82 @@
 #!/usr/bin/env node
 // Read-only app ↔ website alignment scan (no deploy). Prefer after `node build.mjs`.
 import { readFileSync, existsSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { join, dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = dirname(fileURLToPath(import.meta.url));
 const siteRoot = join(root, "..");
-const appRoot = join(siteRoot, "..", "Ordernest-pos-AI");
+const appRoot = process.env.APP_ROOT ? resolve(process.env.APP_ROOT) : join(siteRoot, "..", "Ordernest-pos-AI");
 const issues = [];
 const note = (s) => issues.push(s);
 const load = (p) => import(pathToFileURL(p).href);
 const read = (p) => readFileSync(join(siteRoot, p), "utf8");
 
 const site = JSON.parse(read("site.config.json"));
-if (!existsSync(join(appRoot, "server/public/js/plan-prices.js"))) {
-  console.error("Sibling app repo missing at ../Ordernest-pos-AI — clone it next to ordenz-website to run align-check.");
+const planPricesPath = join(appRoot, "server/public/js/plan-prices.js");
+if (!existsSync(planPricesPath)) {
+  console.error(
+    `App repo missing plan-prices.js at ${planPricesPath} — clone ordenz-app next to ordenz-website or set APP_ROOT to your app checkout.`,
+  );
   process.exit(2);
 }
 const { planListPrice } = await load(join(appRoot, "server/public/js/plan-prices.js"));
-const { REFERRAL_CREDIT_CAP, REFERRAL_CREDIT_EXPIRY_MONTHS, TRIAL_DAYS, TRIAL_START_WINDOW_DAYS } =
-  await load(join(appRoot, "server/src/growth.js"));
-const { PAID_ADDON_MODULES } = await load(join(appRoot, "server/src/modules.js"));
+const readApp = (rel) => readFileSync(join(appRoot, rel), "utf8");
+const growthText = readApp("server/src/growth.js");
+const growthNum = (name) => {
+  const m = new RegExp(`export const ${name}\\s*=\\s*(\\d+)`).exec(growthText);
+  return m ? Number(m[1]) : NaN;
+};
+const TRIAL_DAYS = growthNum("TRIAL_DAYS");
+const TRIAL_START_WINDOW_DAYS = growthNum("TRIAL_START_WINDOW_DAYS");
+const REFERRAL_CREDIT_CAP = growthNum("REFERRAL_CREDIT_CAP");
+const REFERRAL_CREDIT_EXPIRY_MONTHS = growthNum("REFERRAL_CREDIT_EXPIRY_MONTHS");
+const modulesJsText = readApp("server/src/modules.js");
+const paidM = /export const PAID_ADDON_MODULES\s*=\s*(\[[^\]]+\])/.exec(modulesJsText);
+const PAID_ADDON_MODULES = paidM ? JSON.parse(paidM[1].replace(/'/g, '"')) : [];
 
 const features = read("src/features.html");
 const help = read("src/help.html");
+const pricing = read("src/pricing.html");
 const index = read("src/index.html");
 const all = features + help + index;
 
 for (const country of ["IN", "MY"]) {
-  for (const tier of ["starter", "pro"]) {
+  for (const tier of ["starter", "essentials", "pro"]) {
+    if (site.pricing[country].monthly[tier] === undefined) continue;
     const list = planListPrice(country, tier);
+    if (list.tier !== tier) continue;
     const majM = list.monthlyMinor / 100;
     const majA = list.annualMinor / 100;
     if (site.pricing[country].monthly[tier] !== majM) note(`C1 ${country} ${tier} monthly: site ${site.pricing[country].monthly[tier]} vs app ${majM}`);
     if (site.pricing[country].annual[tier] !== majA) note(`C1 ${country} ${tier} annual: site ${site.pricing[country].annual[tier]} vs app ${majA}`);
+  }
+}
+
+const appJsText = readApp("server/src/app.js");
+const planOffline = {};
+for (const m of appJsText.matchAll(/^\s*(free|starter|essentials|pro):\s*\{([^}]*)\}/gm)) {
+  const off = /offline:\s*(true|false)/.exec(m[2]);
+  if (off) planOffline[m[1]] = off[1] === "true";
+}
+if (planOffline.free !== false) note("P1 app.js free.offline should be false");
+if (planOffline.starter !== true) note("P1 app.js starter.offline should be true");
+if (planOffline.essentials !== true) note("P1 app.js essentials.offline should be true");
+if (planOffline.pro !== true) note("P1 app.js pro.offline should be true");
+
+const badOfflineTierCopy = /offline[^.]{0,120}Starter and Pro|Starter and Pro[^.]{0,80}offline/i;
+for (const [label, html] of [
+  ["features.html", features],
+  ["help.html", help],
+]) {
+  if (badOfflineTierCopy.test(html)) note(`P1 ${label} offline copy omits Essentials (says Starter and Pro)`);
+}
+
+const exportsProOnly = /key==='exports'&&.*!=='pro'/.test(modulesJsText);
+if (exportsProOnly) {
+  const exportPages = features + help + pricing;
+  if (/accounting exports?[^.]{0,80}(Starter|Essentials)/i.test(exportPages)) {
+    note("P1 website claims accounting exports on Starter/Essentials but app gates exports to Pro");
   }
 }
 
