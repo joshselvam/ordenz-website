@@ -13,14 +13,15 @@ test('features and help say offline bills wait on that tablet until they sync', 
   assert.equal((h.match(/Until they sync, only that tablet shows them; the tablet shows how many bills are waiting, and tells you if one cannot be saved/g) || []).length, 2, 'IN + MY help steps');
 });
 
-test('privacy, home and pricing describe the full export as a request, without overpromising', () => {
+test('privacy, home and pricing describe the export as a request, without overpromising', () => {
   const p = read('src/privacy.html');
-  assert.match(p, /ask for a full export from the app and download it when it is ready/);
+  assert.match(p, /request an export of their cafe data from the app and download it/);
   assert.match(p, /bills with their items/);
-  assert.match(p, /Passwords, keys and private team notes are left out/);
-  assert.doesNotMatch(p, /download a full export from the app at any time/);
+  assert.match(p, /Passwords, keys and private team notes are left out, and so are photos, shared documents and some records \(for example attendance, gift cards and purchases\)/);
+  assert.doesNotMatch(p, /full export/);
   const i = read('src/index.html');
-  assert.match(i, /Ask for a full export, or delete it, any time\./);
-  assert.doesNotMatch(i, /Download (a full export )?or delete it/);
-  assert.match(read('src/pricing.html'), /ask for a full export or delete it any time/);
+  assert.match(i, /Ask for an export of your data, or delete it, any time\./);
+  assert.doesNotMatch(i, /Download (a full export )?or delete it|full export/);
+  assert.match(read('src/pricing.html'), /ask for an export of your data or delete it any time/);
+  assert.doesNotMatch(read('src/pricing.html'), /full export/);
 });
