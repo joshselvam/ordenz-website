@@ -7,6 +7,18 @@ Static site: `node build.mjs` builds `src/` into `dist/`; tests: `node --test te
 
 Follow the skill `ordenz-website-marketing-qa` (`.agents/skills/` and `.cursor/skills/`). Before asking for a push, run `node scripts/site-audit.mjs` (every page × 8 sizes × dark/light; 0 blocking findings) and `node scripts/align-check.mjs`, and look at the 1440 and 390 screenshots yourself. Plain words for a cafe owner, no claims we cannot prove, and each country shows only its own money, payments and tax.
 
+## App change → website checklist
+
+When an app PR’s template marks **Website impact: copy** or **pricing** (not **none** — no website PR needed then):
+
+- List every marketing claim that changed (trial, limits, plan names, features, money).
+- Check each claim against the app: plan flags in `server/src/app.js` (PLAN lines ~139–143), `server/src/modules.js`, and `server/public/js/plan-prices.js`.
+- Update matching `src/*.html` and add or adjust a copy-pin test under `test/`.
+- Before push: `node build.mjs`, `node --test --test-concurrency=1 test/*.test.mjs`, `APP_ROOT=<app checkout at origin/main> node scripts/align-check.mjs`, `node scripts/site-audit.mjs`.
+- Release **app first**, then website; confirm live `/api/plans/public` after the app merge before merging the website PR.
+- No push, merge or `qa` branch update without Joshua’s **Allow**.
+- Never change list prices in `site.config.json` without Joshua confirming the amounts in chat.
+
 ## Branches, commits and pushes
 
 - `main` is protected in both repos (GitHub ruleset "Protect main"): no direct pushes, no force pushes, no deleting `main` or `qa`. Every change reaches `main` through a pull request.
