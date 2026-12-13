@@ -106,6 +106,7 @@
       <li>They tap items, choose size, milk and extras, or tap <b>Order by voice</b> (Essentials) and just say it. "Would you like to add?" suggests a matching item.</li>
       <li data-for-country="IN">They pay with a UPI QR for the exact amount (Razorpay or PhonePe), or with cash or card at the counter. Payment confirms itself. Nobody has to check a phone.</li>
       <li data-for-country="MY">They pay with a DuitNow QR for the exact amount, or with cash or card at the counter. Payment confirms itself. Nobody has to check a phone.</li>
+      <li>With <b>Pay on Kiosk before sending to kitchen</b> on (the default in House), the kiosk waits for the QR or card payment with a countdown. <b>Pay at counter instead</b> keeps the bill and sends it to the cashier. With it off, kiosk orders go to the Kitchen at once and are paid at the counter.</li>
       <li>They see the token number. If the bill is paid, they also see a QR to the English bill on their phone. The caption above the QR follows the languages you ticked in House, for example "Scan for your bill". Cash at the counter stays token only until the bill is paid. If the kiosk shows a wait, it says "About N min" once there are enough real ready tickets. That is an estimate, not the clock.</li>
       <li>The TV always chimes when the order is ready. It says the number only when <b>Speak the token</b> is on in House. That switch is off until you turn it on. It does not speak on every cafe by default. When it is on, it uses the device's natural voice and says the token number only, in the language that guest chose on the kiosk (or the cafe's first language), such as "Token 1 4". It does not read the dish names. Guest does not speak.</li></ol>
     <figure data-for-country="IN"><img src="/assets/img/kiosk-hindi.webp" width="1440" height="810" alt="The kiosk menu in Hindi" loading="lazy"><figcaption>The kiosk in Hindi. Item names show in English wherever you haven't added the translation yet.</figcaption></figure>
@@ -205,12 +206,13 @@
 
   <article class="g-topic" id="tableqr" data-roles="captain cashier owner manager" data-keys="table qr code order from phone guest accept turn down print codes">
     <h2>13. Ordering from the table (QR) — Essentials</h2>
-    <ol><li>Owner: in <b>TableTurn → Settings</b>, turn on table QR ordering and print the codes, one for each table.</li>
+    <ol><li>Owner: in <b>TableTurn → Settings</b>, turn on table QR ordering and print the codes, one for each table. Choose <b>staff accept each order first</b> or <b>orders go straight to the kitchen</b>.</li>
       <li>Guests scan the code, choose from your menu and send the order. No app or sign-up.</li>
       <li>Usual reorder from the table phone stays off until the owner turns it on, and the page does not show a previous bill or say whether that mobile has ordered here. A typed phone alone does not place the order: the table also needs the secret from that customer's paid bill.</li>
-      <li>Staff see <b>Table orders to accept</b> at the top of the counter. Tap <b>Accept</b> to send it to the kitchen, or <b>Turn down</b>.</li>
+      <li>With staff accept, staff see <b>Table orders to accept</b> at the top of the counter. Tap <b>Accept</b> to send it to the kitchen, or <b>Turn down</b>.</li>
       <li>After a captain check or an accepted table order is open, extra phones add lines to that same unpaid check (group order). Until then, each phone is its own bill.</li>
-      <li>The table's bill is paid at the counter. Guests cannot split and pay online yet.</li></ol>
+      <li data-for-country="IN">The table's bill is paid at the counter. To let guests pay on their phone with UPI, turn on <b>Guests can pay on their phone</b> in TableTurn settings once your online QR payment account is set up.</li>
+      <li data-for-country="MY">The table's bill is paid at the counter. To let guests pay on their phone with DuitNow, turn on <b>Guests can pay on their phone</b> in TableTurn settings once your approved Fiuu merchant account is set up.</li></ol>
     <figure data-for-country="IN"><img src="/assets/img/table-qr-accept.webp" width="1440" height="810" alt="Table orders waiting to be accepted at the counter" loading="lazy"><figcaption>Table orders wait for a yes before they reach the kitchen.</figcaption></figure>
     <figure data-for-country="MY"><img src="/assets/img/table-qr-accept-my.webp" width="1440" height="810" alt="Table orders waiting to be accepted at the Malaysia counter" loading="lazy"><figcaption>Table orders wait for a yes before they reach the kitchen.</figcaption></figure>
   </article>
@@ -227,6 +229,17 @@
     </figure>
     <figure data-for-country="IN"><img src="/assets/img/cafe-ops/pickup-page.png" width="1290" height="2760" alt="Guest pickup page with slot picker" loading="lazy" style="max-width:280px;border-radius:18px"><figcaption>Public pickup link: prices in ₹, pay at the cafe when you collect.</figcaption></figure>
     <figure data-for-country="MY"><img src="/assets/img/cafe-ops/pickup-page-my.webp" width="860" height="1800" alt="Guest pickup page with RM prices and slot picker" loading="lazy" style="max-width:280px;border-radius:18px"><figcaption>Public pickup link: prices in RM, pay at the cafe when you collect.</figcaption></figure>
+  </article>
+
+  <article class="g-topic" id="grabgo" data-roles="owner manager cashier chef" data-keys="grab and go grab &amp; go counter qr order now pay on phone token collect pastry juice print qr accept straight kitchen bills">
+    <h2>Grab &amp; Go QR at the counter (Essentials)</h2>
+    <ol><li>Owner: open <b>House → Counter / Grab &amp; Go QR</b> and turn on <b>Take Grab &amp; Go QR orders</b>. It is off until you do, and it is on Essentials (same plan as pickup slots).</li>
+      <li>Choose how orders reach the kitchen. <b>Pay first</b> (the default) needs your online QR payment account in <b>House → Payments</b>: orders wait in Bills until the phone payment is confirmed, so unpaid orders never reach the Kitchen or Token screen. Or let <b>staff accept each order first</b>, or send orders <b>straight to the kitchen</b>.</li>
+      <li>With accept or straight to the kitchen, guests pay at the counter when they collect. Turn on <b>Guests can pay on their phone</b> to also show Pay on this phone.</li>
+      <li>Tap <b>Print QR</b>, check the preview and print it for the counter, or <b>Copy link</b>.</li>
+      <li data-for-country="IN">Guests scan, order now (no pickup time) and pay with UPI. Their page shows each step and chimes when the token is ready.</li>
+      <li data-for-country="MY">Guests scan, order now (no pickup time) and pay with DuitNow QR. Their page shows each step and chimes when the token is ready.</li>
+      <li>Turning it off keeps the same code, so the printed QR works again when you turn it back on. Scheduled pickup slots are not changed.</li></ol>
   </article>
 
   <article class="g-topic" id="stock" data-roles="store chef owner manager" data-keys="stock ingredient receive count reorder low recipe batch cook wastage">

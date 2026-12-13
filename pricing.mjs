@@ -6,7 +6,7 @@ export function renderPricing(pricing,contact,appUrl='https://app.ordenz.com'){
  const features=region=>({
   free:['One paired kiosk, token TV or guest screen','Up to 50 orders a day','Kiosk, counter, kitchen and token screens','Staff roles, each with its own PIN'],
   starter:['Up to 5 devices · unlimited orders','Offline counter billing','Counter billing, stock and paired devices','Printed receipts, kiosk, kitchen and token screen','Owner management from any browser',region==='IN'?'UPI once your payment gateway is connected':'DuitNow QR once your payment provider is approved and connected'],
-  essentials:['Everything in Starter','Unlimited devices','Recipes, batch prep and costing','Supplier invoices and wastage','Bulk and catering orders','Table bookings, waitlist QR and table QR','Pickup slots',region==='IN'?'Day book, GST working sheet and Tally import':'Day book, SST working sheet and Tally import','AI ordering, menu import and translation tools','Clean-up tasks with photo proof','Guests rate your staff with stars'],
+  essentials:['Everything in Starter','Unlimited devices','Recipes, batch prep and costing','Supplier invoices and wastage','Bulk and catering orders','Table bookings, waitlist QR and table QR','Pickup slots and Grab & Go QR',region==='IN'?'Day book, GST working sheet and Tally import':'Day book, SST working sheet and Tally import','AI ordering, menu import and translation tools','Clean-up tasks with photo proof','Guests rate your staff with stars'],
   pro:['Everything in Essentials','Loyalty, campaigns, delivery pack, linked outlets, ads and food court included','Usage (outlets, credits, stalls) still metered']
  });
  const cards=Object.entries(pricing).map(([region,p])=>{

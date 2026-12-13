@@ -82,6 +82,12 @@ if (exportsProOnly) {
 
 if (!all.includes(`${TRIAL_DAYS} days`)) note(`C2 missing ${TRIAL_DAYS} days trial copy`);
 if (!all.includes(`day ${TRIAL_START_WINDOW_DAYS}`)) note(`C2 missing day ${TRIAL_START_WINDOW_DAYS} window`);
+if (existsSync(join(appRoot, "server/src/grab-go.js"))) {
+  if (!/id="grab-go"/.test(features)) note("C5 app has Counter / Grab & Go QR (server/src/grab-go.js) but features.html has no #grab-go block");
+  if (!/id="grabgo"/.test(help)) note("C5 app has Grab & Go QR but help.html has no #grabgo topic");
+}
+const tableQrJs = existsSync(join(appRoot, "server/src/tableqr.js")) ? readApp("server/src/tableqr.js") : "";
+if (/QR_MODES\s*=\s*\[[^\]]*"auto"/.test(tableQrJs) && !/straight to the kitchen/.test(features)) note("C5 table QR has a straight-to-kitchen mode but features.html says staff accept only");
 if (!all.includes("50 orders")) note("C2 missing 50 orders/day Free limit");
 
 if (!features.includes(`Up to ${REFERRAL_CREDIT_CAP} unused`)) note(`Referral cap ${REFERRAL_CREDIT_CAP} missing on features`);
