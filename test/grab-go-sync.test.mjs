@@ -5,6 +5,8 @@ import fs from 'node:fs';
 // Pins the website to the app's Counter / Grab & Go QR (ordenz-app main 55ca62eb: server/src/grab-go.js,
 // public/js/views/house-grab-go.js), table QR modes (src/tableqr.js QR_MODES + table_qr_pay_enabled) and the
 // kiosk "Pay on Kiosk before sending to kitchen" switch (migrations/229_kiosk_pay_first.sql).
+// 14 Dec 2026 (app ff18e8cf): Grab & Go has its own grabGo plan flag (Free off; Starter, Essentials, Pro on) and
+// owner/manager limits (GRAB_GO_LIMIT_SPECS: per phone 3 max 10, unpaid 15, per hour 120, per address/min 25, unpaid in kitchen 30).
 const read = (p) => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const text = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 
@@ -13,8 +15,15 @@ test('features page has a Grab & Go QR block that matches the app', () => {
   const block = html.match(/id="grab-go"[\s\S]*?id="showcase"/)?.[0];
   assert.ok(block, 'Grab & Go QR feature block with id="grab-go"');
   const t = text(block);
-  assert.match(t, /Grab & Go QR · Essentials/);
-  assert.match(t, /off until the owner turns it on in House → Counter \/ Grab & Go QR/);
+  assert.match(t, /Grab & Go QR · Starter/);
+  assert.match(t, /Starter, Essentials and Pro/);
+  assert.match(t, /Table QR and pickup slots stay on Essentials/);
+  assert.doesNotMatch(t, /same plan as pickup slots/);
+  assert.match(t, /3 orders in progress per phone/);
+  assert.match(t, /House → Delivery & connections/);
+  assert.match(t, /Grab & Go order limits/);
+  assert.match(t, /place and track several orders/);
+  assert.match(t, /off until the owner turns it on in House → Delivery & connections → Counter \/ Grab & Go QR/);
   assert.match(t, /Print QR/);
   assert.match(t, /Pay first is the default: unpaid orders never reach the Kitchen or the Token screen/);
   assert.match(t, /staff accept each order first/);
@@ -39,10 +48,14 @@ test('guide has a Grab & Go topic with the three order flows', () => {
   const topic = html.match(/<article class="g-topic" id="grabgo"[\s\S]*?<\/article>/)?.[0];
   assert.ok(topic, 'help topic id="grabgo"');
   const t = text(topic);
-  assert.match(t, /House → Counter \/ Grab & Go QR/);
+  assert.match(t, /House → Delivery & connections → Counter \/ Grab & Go QR/);
+  assert.match(t, /Grab & Go order limits/);
+  assert.match(t, /3 orders in progress per phone \(up to 10\)/);
+  assert.match(t, /15 unpaid orders waiting/); assert.match(t, /120 orders an hour/); assert.match(t, /25 orders a minute from one Wi.Fi address/); assert.match(t, /30 unpaid orders already in the Kitchen/);
+  assert.match(t, /Place another order/);
   assert.match(t, /Pay first/); assert.match(t, /accept/); assert.match(t, /straight to the kitchen/);
   assert.match(t, /Turning it off keeps the same code/);
-  assert.match(t, /Essentials/);
+  assert.match(t, /Starter/); assert.doesNotMatch(topic, /Grab &amp; Go QR at the counter \(Essentials\)/);
 });
 
 test('table QR copy matches the app: staff accept or straight to kitchen, optional pay on phone', () => {
@@ -66,7 +79,14 @@ test('kiosk copy mentions the Pay on Kiosk before sending to kitchen switch', ()
 test('plans, home and privacy list Grab & Go QR', async () => {
   const { renderPricing } = await import('../pricing.mjs').catch(() => ({}));
   const src = read('pricing.mjs');
-  assert.match(src, /Pickup slots and Grab & Go QR/);
+  assert.match(src, /starter:\[[^\]]*'Grab & Go QR ordering at the counter'/);
+  assert.doesNotMatch(src, /essentials:\[[^\]]*Grab & Go/);
+  assert.doesNotMatch(src, /pro:\[[^\]]*Grab & Go/);
+  const help = text(read('src/help.html'));
+  assert.ok((help.match(/Grab & Go QR is on Starter, Essentials and Pro/g) || []).length >= 4, 'plans topic + FAQ, both countries');
+  for (const p of ['src/my-pos.html','src/in-pos.html']) { const h = read(p); assert.match(h, /<h3>Starter[^<]*<\/h3>\s*<p>[^<]*Grab &amp; Go QR/, p); assert.doesNotMatch(h, /<h3>Essentials[^<]*<\/h3>\s*<p>[^<]*Grab &amp; Go/, p); }
+  assert.match(read('src/index.html'), /<h3>Starter<\/h3>[\s\S]{0,300}Grab &amp; Go QR/);
+  assert.doesNotMatch(read('src/index.html'), /catering, pickup and Grab &amp; Go QR/);
   assert.match(read('src/index.html'), /Grab &amp; Go QR/);
   assert.match(read('src/privacy.html'), /Grab &amp; Go QR orders/);
   void renderPricing;

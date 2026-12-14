@@ -85,6 +85,12 @@ if (!all.includes(`day ${TRIAL_START_WINDOW_DAYS}`)) note(`C2 missing day ${TRIA
 if (existsSync(join(appRoot, "server/src/grab-go.js"))) {
   if (!/id="grab-go"/.test(features)) note("C5 app has Counter / Grab & Go QR (server/src/grab-go.js) but features.html has no #grab-go block");
   if (!/id="grabgo"/.test(help)) note("C5 app has Grab & Go QR but help.html has no #grabgo topic");
+  const starterLine = (/^\s*starter:\s*\{([^}]*)\}/m.exec(appJsText) || [])[1] || "";
+  const gg = /grabGo:\s*(true|false)/.exec(starterLine);
+  if (gg && gg[1] === "true") {
+    if (!/Grab &amp; Go QR · Starter/.test(features)) note("C5 app puts Grab & Go on Starter (grabGo flag) but features.html does not say Starter");
+    if (/essentials:\[[^\]]*Grab & Go/.test(readFileSync(join(siteRoot, "pricing.mjs"), "utf8"))) note("C5 pricing.mjs lists Grab & Go under Essentials but the app puts it on Starter");
+  }
 }
 const tableQrJs = existsSync(join(appRoot, "server/src/tableqr.js")) ? readApp("server/src/tableqr.js") : "";
 if (/QR_MODES\s*=\s*\[[^\]]*"auto"/.test(tableQrJs) && !/straight to the kitchen/.test(features)) note("C5 table QR has a straight-to-kitchen mode but features.html says staff accept only");
