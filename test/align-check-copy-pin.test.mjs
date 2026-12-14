@@ -10,6 +10,7 @@ import { cpSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const appCheckoutCandidates = [
   process.env.APP_ROOT_FOR_TEST,
+  join(root, "..", "ordenz-review-1abc710-wt"),
   join(root, "..", "ordenz-app-1abc710-ref-wt"),
   join(root, "..", "ordenz-readme-offline-wt"),
   join(root, "..", "Ordernest-pos-AI"),
@@ -75,4 +76,30 @@ test("align-check C5 flags Starter Grab & Go copy when app grabGo is off on Star
   });
   assert.equal(r.status, 1);
   assert.match(r.stdout + r.stderr, /C5 app keeps Grab & Go off Starter/);
+});
+
+test("align-check P1 flags plan-tiers vs modules starter.grabGo disagreement", (t) => {
+  const base = findAppRoot();
+  if (!base) return t.skip("no app checkout with server/public/js/plan-prices.js");
+  const fake = join(tmpdir(), `ordenz-align-grabgo-drift-${process.pid}-${Date.now()}`);
+  cpSync(base, fake, { recursive: true });
+  t.after(() => {
+    try {
+      rmSync(fake, { recursive: true, force: true });
+    } catch {
+      /* ignore */
+    }
+  });
+  const modulesFile = join(fake, "server/src/modules.js");
+  writeFileSync(
+    modulesFile,
+    readFileSync(modulesFile, "utf8").replace(/(starter:\s*\{[^}]*grabGo:\s*)true/, "$1false"),
+  );
+  const r = spawnSync(process.execPath, ["scripts/align-check.mjs"], {
+    cwd: root,
+    env: { ...process.env, APP_ROOT: fake },
+    encoding: "utf8",
+  });
+  assert.equal(r.status, 1);
+  assert.match(r.stdout + r.stderr, /starter\.grabGo.*disagrees with modules\.js/);
 });

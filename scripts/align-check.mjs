@@ -54,18 +54,45 @@ for (const country of ["IN", "MY"]) {
 }
 
 const appJsText = existsSync(join(appRoot, "server/src/app.js")) ? readApp("server/src/app.js") : "";
-const planOffline = {};
 const planTiersPath = join(appRoot, "server/public/js/plan-tiers.js");
-if (existsSync(planTiersPath)) {
-  const { PLANS } = await load(planTiersPath);
-  for (const tier of ["free", "starter", "essentials", "pro"]) {
-    if (typeof PLANS?.[tier]?.offline === "boolean") planOffline[tier] = PLANS[tier].offline;
-  }
-}
-if (Object.keys(planOffline).length < 4 && appJsText) {
+const modulesPath = join(appRoot, "server/src/modules.js");
+const planTiersText = existsSync(planTiersPath) ? readApp("server/public/js/plan-tiers.js") : "";
+const planTierFlagFromText = (text, tier, flag) => {
+  const block = new RegExp(`${tier}:\\s*\\{([^}]*)\\}`).exec(text);
+  if (!block) return undefined;
+  const m = new RegExp(`${flag}:\\s*(true|false)`).exec(block[1]);
+  return m ? m[1] === "true" : undefined;
+};
+const offlineFromAppJs = () => {
+  const out = {};
+  if (!appJsText) return out;
   for (const m of appJsText.matchAll(/^\s*(free|starter|essentials|pro):\s*\{([^}]*)\}/gm)) {
     const off = /offline:\s*(true|false)/.exec(m[2]);
-    if (off) planOffline[m[1]] = off[1] === "true";
+    if (off) out[m[1]] = off[1] === "true";
+  }
+  return out;
+};
+
+/** PLANS from plan-tiers.js when import works; else legacy app.js PLANS regex. */
+let plansFromTiers = null;
+if (existsSync(planTiersPath)) {
+  try {
+    ({ PLANS: plansFromTiers } = await load(planTiersPath));
+  } catch {
+    plansFromTiers = null;
+  }
+}
+
+const planOffline = {};
+if (plansFromTiers) {
+  for (const tier of ["free", "starter", "essentials", "pro"]) {
+    if (typeof plansFromTiers[tier]?.offline === "boolean") planOffline[tier] = plansFromTiers[tier].offline;
+  }
+}
+if (Object.keys(planOffline).length < 4) {
+  const legacyOff = offlineFromAppJs();
+  for (const tier of ["free", "starter", "essentials", "pro"]) {
+    if (planOffline[tier] === undefined && legacyOff[tier] !== undefined) planOffline[tier] = legacyOff[tier];
   }
 }
 if (planOffline.free !== false) note("P1 plan free.offline should be false");
@@ -73,15 +100,48 @@ if (planOffline.starter !== true) note("P1 plan starter.offline should be true")
 if (planOffline.essentials !== true) note("P1 plan essentials.offline should be true");
 if (planOffline.pro !== true) note("P1 plan pro.offline should be true");
 
+if (plansFromTiers && existsSync(modulesPath)) {
+  if (planTiersText) {
+    for (const tier of ["free", "starter", "essentials", "pro"]) {
+      const imported = plansFromTiers[tier]?.offline;
+      const parsed = planTierFlagFromText(planTiersText, tier, "offline");
+      if (typeof imported === "boolean" && typeof parsed === "boolean" && imported !== parsed) {
+        note(`P1 plan-tiers.js import ${tier}.offline (${imported}) disagrees with plan-tiers.js file (${parsed})`);
+      }
+    }
+  }
+  let planFeatures;
+  try {
+    ({ PLAN_FEATURES: planFeatures } = await load(modulesPath));
+  } catch {
+    planFeatures = undefined;
+  }
+  if (planFeatures) {
+    const importedGg = plansFromTiers.starter?.grabGo;
+    const modulesGg = planFeatures.starter?.grabGo;
+    if (typeof importedGg === "boolean" && typeof modulesGg === "boolean" && importedGg !== modulesGg) {
+      note(`P1 plan-tiers.js starter.grabGo (${importedGg}) disagrees with modules.js (${modulesGg})`);
+    }
+    const importedStarterOff = plansFromTiers.starter?.offline;
+    if (typeof importedStarterOff === "boolean" && typeof modulesGg === "boolean" && modulesGg && !importedStarterOff) {
+      note(`P1 plan-tiers.js starter.offline (${importedStarterOff}) disagrees with modules.js starter.grabGo (${modulesGg})`);
+    }
+    const legacyOff = offlineFromAppJs();
+    for (const tier of ["free", "starter", "essentials", "pro"]) {
+      const imported = plansFromTiers[tier]?.offline;
+      if (typeof imported === "boolean" && typeof legacyOff[tier] === "boolean" && imported !== legacyOff[tier]) {
+        note(`P1 plan-tiers.js ${tier}.offline (${imported}) disagrees with app.js PLANS (${legacyOff[tier]})`);
+      }
+    }
+  }
+}
+
 /** Starter grabGo from plan-tiers / PLAN_FEATURES, else legacy app.js PLANS block. */
 let starterGrabGo;
-if (existsSync(planTiersPath)) {
-  const { PLANS } = await load(planTiersPath);
-  if (typeof PLANS?.starter?.grabGo === "boolean") starterGrabGo = PLANS.starter.grabGo;
-}
-if (starterGrabGo === undefined && existsSync(join(appRoot, "server/src/modules.js"))) {
+if (typeof plansFromTiers?.starter?.grabGo === "boolean") starterGrabGo = plansFromTiers.starter.grabGo;
+if (starterGrabGo === undefined && existsSync(modulesPath)) {
   try {
-    const { PLAN_FEATURES } = await load(join(appRoot, "server/src/modules.js"));
+    const { PLAN_FEATURES } = await load(modulesPath);
     if (typeof PLAN_FEATURES?.starter?.grabGo === "boolean") starterGrabGo = PLAN_FEATURES.starter.grabGo;
   } catch {
     const starterFeat = (/starter:\s*\{([^}]*grabGo:\s*(true|false)[^}]*)\}/.exec(modulesJsText) || [])[1];
