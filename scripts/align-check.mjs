@@ -53,16 +53,47 @@ for (const country of ["IN", "MY"]) {
   }
 }
 
-const appJsText = readApp("server/src/app.js");
+const appJsText = existsSync(join(appRoot, "server/src/app.js")) ? readApp("server/src/app.js") : "";
 const planOffline = {};
-for (const m of appJsText.matchAll(/^\s*(free|starter|essentials|pro):\s*\{([^}]*)\}/gm)) {
-  const off = /offline:\s*(true|false)/.exec(m[2]);
-  if (off) planOffline[m[1]] = off[1] === "true";
+const planTiersPath = join(appRoot, "server/public/js/plan-tiers.js");
+if (existsSync(planTiersPath)) {
+  const { PLANS } = await load(planTiersPath);
+  for (const tier of ["free", "starter", "essentials", "pro"]) {
+    if (typeof PLANS?.[tier]?.offline === "boolean") planOffline[tier] = PLANS[tier].offline;
+  }
 }
-if (planOffline.free !== false) note("P1 app.js free.offline should be false");
-if (planOffline.starter !== true) note("P1 app.js starter.offline should be true");
-if (planOffline.essentials !== true) note("P1 app.js essentials.offline should be true");
-if (planOffline.pro !== true) note("P1 app.js pro.offline should be true");
+if (Object.keys(planOffline).length < 4 && appJsText) {
+  for (const m of appJsText.matchAll(/^\s*(free|starter|essentials|pro):\s*\{([^}]*)\}/gm)) {
+    const off = /offline:\s*(true|false)/.exec(m[2]);
+    if (off) planOffline[m[1]] = off[1] === "true";
+  }
+}
+if (planOffline.free !== false) note("P1 plan free.offline should be false");
+if (planOffline.starter !== true) note("P1 plan starter.offline should be true");
+if (planOffline.essentials !== true) note("P1 plan essentials.offline should be true");
+if (planOffline.pro !== true) note("P1 plan pro.offline should be true");
+
+/** Starter grabGo from plan-tiers / PLAN_FEATURES, else legacy app.js PLANS block. */
+let starterGrabGo;
+if (existsSync(planTiersPath)) {
+  const { PLANS } = await load(planTiersPath);
+  if (typeof PLANS?.starter?.grabGo === "boolean") starterGrabGo = PLANS.starter.grabGo;
+}
+if (starterGrabGo === undefined && existsSync(join(appRoot, "server/src/modules.js"))) {
+  try {
+    const { PLAN_FEATURES } = await load(join(appRoot, "server/src/modules.js"));
+    if (typeof PLAN_FEATURES?.starter?.grabGo === "boolean") starterGrabGo = PLAN_FEATURES.starter.grabGo;
+  } catch {
+    const starterFeat = (/starter:\s*\{([^}]*grabGo:\s*(true|false)[^}]*)\}/.exec(modulesJsText) || [])[1];
+    const ggM = starterFeat && /grabGo:\s*(true|false)/.exec(starterFeat);
+    if (ggM) starterGrabGo = ggM[1] === "true";
+  }
+}
+if (starterGrabGo === undefined && appJsText) {
+  const starterLine = (/^\s*starter:\s*\{([^}]*)\}/m.exec(appJsText) || [])[1] || "";
+  const gg = /grabGo:\s*(true|false)/.exec(starterLine);
+  if (gg) starterGrabGo = gg[1] === "true";
+}
 
 const badOfflineTierCopy = /offline[^.]{0,120}Starter and Pro|Starter and Pro[^.]{0,80}offline/i;
 for (const [label, html] of [
@@ -85,11 +116,14 @@ if (!all.includes(`day ${TRIAL_START_WINDOW_DAYS}`)) note(`C2 missing day ${TRIA
 if (existsSync(join(appRoot, "server/src/grab-go.js"))) {
   if (!/id="grab-go"/.test(features)) note("C5 app has Counter / Grab & Go QR (server/src/grab-go.js) but features.html has no #grab-go block");
   if (!/id="grabgo"/.test(help)) note("C5 app has Grab & Go QR but help.html has no #grabgo topic");
-  const starterLine = (/^\s*starter:\s*\{([^}]*)\}/m.exec(appJsText) || [])[1] || "";
-  const gg = /grabGo:\s*(true|false)/.exec(starterLine);
-  if (gg && gg[1] === "true") {
+  if (starterGrabGo === true) {
     if (!/Grab &amp; Go QR · Starter/.test(features)) note("C5 app puts Grab & Go on Starter (grabGo flag) but features.html does not say Starter");
     if (/essentials:\[[^\]]*Grab & Go/.test(readFileSync(join(siteRoot, "pricing.mjs"), "utf8"))) note("C5 pricing.mjs lists Grab & Go under Essentials but the app puts it on Starter");
+  }
+  if (starterGrabGo === false) {
+    if (/Grab &amp; Go QR · Starter/.test(features)) note("C5 app keeps Grab & Go off Starter (grabGo flag) but features.html says Starter");
+    const pricingSrc = readFileSync(join(siteRoot, "pricing.mjs"), "utf8");
+    if (/starter:\[[^\]]*Grab & Go/.test(pricingSrc)) note("C5 pricing.mjs lists Grab & Go under Starter but the app keeps grabGo off Starter");
   }
 }
 const tableQrJs = existsSync(join(appRoot, "server/src/tableqr.js")) ? readApp("server/src/tableqr.js") : "";
