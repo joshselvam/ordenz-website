@@ -79,6 +79,7 @@ if (existsSync(planTiersPath)) {
   try {
     ({ PLANS: plansFromTiers } = await load(planTiersPath));
   } catch {
+    note("P1 plan-tiers.js failed to import (offline/grabGo checks may use legacy fallbacks)");
     plansFromTiers = null;
   }
 }
@@ -114,6 +115,7 @@ if (plansFromTiers && existsSync(modulesPath)) {
   try {
     ({ PLAN_FEATURES: planFeatures } = await load(modulesPath));
   } catch {
+    note("P1 modules.js PLAN_FEATURES failed to import (grabGo drift check skipped)");
     planFeatures = undefined;
   }
   if (planFeatures) {
@@ -122,6 +124,7 @@ if (plansFromTiers && existsSync(modulesPath)) {
     if (typeof importedGg === "boolean" && typeof modulesGg === "boolean" && importedGg !== modulesGg) {
       note(`P1 plan-tiers.js starter.grabGo (${importedGg}) disagrees with modules.js (${modulesGg})`);
     }
+    // Intentional policy check: starter.offline vs modules starter.grabGo cross-field drift.
     const importedStarterOff = plansFromTiers.starter?.offline;
     if (typeof importedStarterOff === "boolean" && typeof modulesGg === "boolean" && modulesGg && !importedStarterOff) {
       note(`P1 plan-tiers.js starter.offline (${importedStarterOff}) disagrees with modules.js starter.grabGo (${modulesGg})`);
@@ -144,6 +147,7 @@ if (starterGrabGo === undefined && existsSync(modulesPath)) {
     const { PLAN_FEATURES } = await load(modulesPath);
     if (typeof PLAN_FEATURES?.starter?.grabGo === "boolean") starterGrabGo = PLAN_FEATURES.starter.grabGo;
   } catch {
+    note("P1 modules.js PLAN_FEATURES failed to import (starter grabGo uses text fallback)");
     const starterFeat = (/starter:\s*\{([^}]*grabGo:\s*(true|false)[^}]*)\}/.exec(modulesJsText) || [])[1];
     const ggM = starterFeat && /grabGo:\s*(true|false)/.exec(starterFeat);
     if (ggM) starterGrabGo = ggM[1] === "true";
