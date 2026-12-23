@@ -90,11 +90,25 @@ test("align-check P1 flags plan-tiers vs modules starter.grabGo disagreement", (
       /* ignore */
     }
   });
+  // Manufacture a disagreement whatever the current baseline: set modules.js
+  // starter.grabGo to the OPPOSITE of plan-tiers.js. (The old test flipped
+  // true->false, which became a no-op once Grab & Go moved off Starter and both
+  // files settled on false — so no disagreement was produced and the detector
+  // never fired. Deriving the opposite keeps this self-test valid either way.)
+  const tiersFile = join(fake, "server/public/js/plan-tiers.js");
+  const tiersGg = (/starter:\s*\{[^}]*grabGo:\s*(true|false)/.exec(
+    readFileSync(tiersFile, "utf8"),
+  ) || [])[1];
+  assert.ok(tiersGg === "true" || tiersGg === "false", "read plan-tiers.js starter.grabGo");
+  const opposite = tiersGg === "true" ? "false" : "true";
   const modulesFile = join(fake, "server/src/modules.js");
-  writeFileSync(
-    modulesFile,
-    readFileSync(modulesFile, "utf8").replace(/(starter:\s*\{[^}]*grabGo:\s*)true/, "$1false"),
+  const patchedModules = readFileSync(modulesFile, "utf8").replace(
+    /(starter:\s*\{[^}]*grabGo:\s*)(true|false)/,
+    `$1${opposite}`,
   );
+  assert.match(patchedModules, new RegExp(`starter:\\s*\\{[^}]*grabGo:\\s*${opposite}`),
+    "modules.js starter.grabGo was patched to disagree with plan-tiers.js");
+  writeFileSync(modulesFile, patchedModules);
   const r = spawnSync(process.execPath, ["scripts/align-check.mjs"], {
     cwd: root,
     env: { ...process.env, APP_ROOT: fake },
