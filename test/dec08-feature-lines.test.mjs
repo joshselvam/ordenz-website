@@ -25,6 +25,12 @@ function assertLineCount(html, phrase, min, max) {
 test('Dec 8 feature lines in features.html are honest and pinned', () => {
   const html = read(FEATURES);
 
+  // Guest loyalty QR copy: kept in sync with the in-app "join rewards / collect
+  // points" wording (display-languages.js loyaltyScan). See app loyaltyScan copy.
+  assertLineCount(html, 'join your rewards', 1, 1);
+  assert.match(html, /A QR to join your rewards/);
+  assert.match(html, /collect points on that bill/);
+
   assertLineCount(html, 'Happy hour: set days and hours', 2, 2);
   assert.match(html, /Happy hour: set days and hours and the discount applies by itself/);
   assert.match(html, /It never stacks with a staff discount, promo code or loyalty points, and it is not applied to offline or delivery-app bills/);
