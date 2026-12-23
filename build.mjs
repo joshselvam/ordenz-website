@@ -115,7 +115,7 @@ fs.mkdirSync(out, { recursive: true });
 
 // Pages: src/<name>.html  ->  dist/<name>/index.html  (index.html and 404.html stay at the root)
 const pages = [
-  { file: "index.html", out: "index.html", path: "/", title: "Cafe POS for India and Malaysia | OrdenZ", desc: "OrdenZ is a cafe POS with a self-order kiosk and a kitchen screen for small cafes in India and Malaysia." },
+  { file: "index.html", out: "index.html", path: "/", title: "Cafe POS & self-order kiosk | OrdenZ", desc: "OrdenZ is a cafe POS with a self-order kiosk and a kitchen screen for small cafes." },
   { file: "features.html", out: "features/index.html", path: "/features/", title: "Cafe POS and self-order kiosk features | OrdenZ", desc: "OrdenZ is a cafe POS with a self-order kiosk, counter, kitchen, stock and reports for small cafes in India and Malaysia." },
   { file: "demo.html", out: "demo/index.html", path: "/demo/", title: cfg.demoUrl ? "Cafe POS live demo | OrdenZ" : "Cafe POS demo (browser preview) | OrdenZ", desc: cfg.demoUrl ? "Explore real cafe workflows with an isolated sample account and role-specific screens." : "Try a limited kiosk, counter, kitchen and token browser preview with simulated payments." },
   { file: "help.html", out: "guide/index.html", path: "/guide/", title: "OrdenZ cafe POS guide", desc: "Step-by-step guide to OrdenZ with pictures: setting up, the kiosk, counter, kitchen, tables, stock, suppliers, team roles and reports." },
